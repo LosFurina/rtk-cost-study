@@ -38,4 +38,3 @@ pinned/*
 !pinned/claude-2.1.345.sha256
 !plans/
 !plans/*.json
-!prereg/DESIGN.en.md
