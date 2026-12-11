@@ -30,3 +30,4 @@ challenge/*
 !challenge/bridge.py
 !challenge/acp_client.py
 !challenge/prepare_handout.py
+!analyze.py
