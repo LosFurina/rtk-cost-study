@@ -54,7 +54,7 @@
 
 ## 实现细节（随第一步登记，代码见本仓库）
 - `run.sh <题号> <组别> <槽位>`：一次运行。组别配置在 `arms/<组别>/`（A0 原版、A2 RTK、Z 一行设置、A1 空钩子；挑战者交来的配置按同一格式放进去）。
-- 所有组相同：`claude -p`，`--model sonnet`，`--max-turns 200`，墙钟 60 分钟强制结束，`--dangerously-skip-permissions`（沙箱内），关闭 WebSearch/WebFetch（题目答案在网上，统一不许联网查）、关闭 claude.ai 账号连接器、关自动记忆与自动更新。Claude Code 自带的技能与插件保持原样。
+- 所有组相同：`claude -p`，`--model sonnet`，`--max-turns 200`，墙钟 60 分钟强制结束，`--dangerously-skip-permissions`（沙箱内），关闭 WebSearch/WebFetch（题目答案在网上，统一不许联网查）、关闭 claude.ai 账号连接器、关自动记忆与自动更新。Claude Code 自带的技能与插件保持原样；账号同步的技能也不动（本账号实际只多加载 deep-research 一项），各组相同，运行结束后从留存数据里删掉。
 - Claude Code 在宿主沙箱里运行，命令经 `CLAUDE_CODE_SHELL_PREFIX` 进入题目镜像文件系统（每次运行一层独立可写层），题目环境里看不到登录凭证。
 - 每次运行保留：完整对话流（stream-json）与会话记录、命令日志（命令原文、起止时间、退出码）、补丁、官方判分日志与结果、meta.json（四类 token、价目等值费用、回合数、服务端返回的模型 ID、Claude Code 版本、已加载的工具与技能）、A2 组的 RTK 统计库与回溯库（被 RTK 省略的原始输出存在回溯库里）。不保留：可由镜像重建的题目副本、登录凭证。
 - 判分：SWE-bench Verified 修订 78f471bf…，官方 eval_script，swebench 5.0.2 的官方解析器，在全新的题目文件系统里跑。

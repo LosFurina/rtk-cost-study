@@ -15,3 +15,5 @@ prereg/*
 !arms/
 !arms/**
 arms/A2/bin/rtk
+!split.py
+!prereg/split.json
