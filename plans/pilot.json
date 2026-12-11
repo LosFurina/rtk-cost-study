@@ -1,0 +1,165 @@
+{
+ "name": "pilot",
+ "blocks": [
+  {
+   "task": "django__django-13741",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "django__django-14349",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "django__django-14631",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "django__django-15098",
+   "arms": [
+    "A2",
+    "A0"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "django__django-16642",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "matplotlib__matplotlib-26342",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "matplotlib__matplotlib-26208",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "psf__requests-1142",
+   "arms": [
+    "A2",
+    "A0"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "django__django-12143",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "pytest-dev__pytest-8399",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "sphinx-doc__sphinx-9591",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "sympy__sympy-15349",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "sympy__sympy-24539",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "sympy__sympy-20154",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "django__django-13449",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "scikit-learn__scikit-learn-26194",
+   "arms": [
+    "A2",
+    "A0"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "django__django-15930",
+   "arms": [
+    "A2",
+    "A0"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "django__django-12406",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "django__django-16950",
+   "arms": [
+    "A2",
+    "A0"
+   ],
+   "slot": "p1"
+  },
+  {
+   "task": "scikit-learn__scikit-learn-11310",
+   "arms": [
+    "A0",
+    "A2"
+   ],
+   "slot": "p1"
+  }
+ ]
+}

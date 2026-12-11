@@ -1,0 +1,145 @@
+{
+ "name": "devbase",
+ "blocks": [
+  {
+   "task": "matplotlib__matplotlib-23314",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "matplotlib__matplotlib-25122",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "pydata__xarray-4356",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "sympy__sympy-14976",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "sympy__sympy-20438",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "sphinx-doc__sphinx-10466",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "django__django-11532",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "django__django-11848",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "astropy__astropy-12907",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "django__django-13297",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "django__django-16899",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "sphinx-doc__sphinx-7889",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "django__django-13820",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "scikit-learn__scikit-learn-26323",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "django__django-15368",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "pylint-dev__pylint-4551",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "sphinx-doc__sphinx-7985",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "pytest-dev__pytest-5840",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "scikit-learn__scikit-learn-10908",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  },
+  {
+   "task": "django__django-13343",
+   "arms": [
+    "A0"
+   ],
+   "slot": "b1"
+  }
+ ]
+}

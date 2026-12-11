@@ -33,3 +33,8 @@ challenge/*
 !analyze.py
 !pull_rootfs.py
 !prereg/selfcheck.jsonl
+!pinned/
+pinned/*
+!pinned/claude-2.1.345.sha256
+!plans/
+!plans/*.json

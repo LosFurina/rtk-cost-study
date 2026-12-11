@@ -18,7 +18,7 @@ RUN="$HERE/runs/$INST/$ARM-$SLOT"
 mkdir -p "$RUN"/{home/.claude,ov/up/root,ov/wk,opt,armbin}
 cp -a --reflink=auto "$ROOTFS/testbed" "$RUN/testbed"
 H="$HOME"
-CB="$(readlink -f "$(command -v claude)")"
+CB="$HERE/pinned/claude-2.1.345"  # 锁定版本（预注册），不跟宿主机自动更新；sha256 见 pinned/
 REAL_CRED="$H/.claude/.credentials.json"
 ENV_WHITELIST='^(BASH_MAX_OUTPUT_LENGTH|BASH_DEFAULT_TIMEOUT_MS|BASH_MAX_TIMEOUT_MS|MAX_MCP_OUTPUT_TOKENS)$'
 
