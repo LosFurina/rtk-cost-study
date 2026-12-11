@@ -17,3 +17,16 @@ prereg/*
 arms/A2/bin/rtk
 !split.py
 !prereg/split.json
+!scheduler.py
+!challenge/
+challenge/*
+!challenge/BRIEF.md
+!challenge/validate.py
+!challenge/evald.py
+!challenge/evaluate
+!challenge/design.py
+!challenge/proxy_allow.py
+!challenge/jail.sh
+!challenge/bridge.py
+!challenge/acp_client.py
+!challenge/prepare_handout.py

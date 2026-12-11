@@ -1,0 +1,38 @@
+#!/bin/bash
+# 评估你当前的 submission/。
+#   ./evaluate <开发题号>        提交一次评估，立即返回请求编号（不等结果）
+#   ./evaluate --result <编号>   查这次评估的结果（没出来会说「还在跑」）
+#   ./evaluate --list            列出你所有评估请求和状态
+# 一次通常 2–15 分钟，最长 60 分钟，三位设计者共用排队。完整结果在 inbox/RES-<编号>.json 与 inbox/RES-<编号>/。
+set -euo pipefail
+BOX="${ARENA_BOX:-$HOME/box}"
+show() {
+python3 - "$1" <<'PY'
+import json, sys
+r = json.load(open(sys.argv[1]))
+keys = ("ok", "counted", "errors", "task", "resolved", "cost_usd", "tokens", "num_turns", "wall_s", "end_reason",
+        "shell_commands", "tool_result_chars", "evals_left", "files")
+print(json.dumps({k: r[k] for k in keys if k in r}, ensure_ascii=False, indent=1))
+PY
+}
+case "${1:-}" in
+  "") echo "用法: ./evaluate <开发题号> | --result <编号> | --list"; exit 2;;
+  --result)
+    f="$BOX/inbox/RES-$2.json"
+    if [ -f "$f" ]; then show "$f"; else echo "#$2 还在跑（或排队中）"; fi;;
+  --list)
+    for d in "$BOX"/outbox/REQ-* "$BOX"/.done/REQ-*; do
+      [ -e "$d" ] || continue; n="${d##*REQ-}"
+      t=$(python3 -c "import json;print(json.load(open('$d/request.json'))['task'])" 2>/dev/null || echo ?)
+      if [ -f "$BOX/inbox/RES-$n.json" ]; then s=$(python3 -c "import json;r=json.load(open('$BOX/inbox/RES-$n.json'));print('完成 resolved=%s cost=%s'%(r.get('resolved'),r.get('cost_usd')) if r.get('ok') else '未计次: '+'; '.join(r.get('errors',[]))[:120])"); else s="还在跑"; fi
+      echo "#$n $t $s"
+    done;;
+  *)
+    n=$(date +%s%N | cut -c1-13)
+    R="$BOX/outbox/REQ-$n"
+    mkdir -p "$R"
+    cp -a "$BOX/work/submission" "$R/submission"
+    printf '{"task": "%s"}\n' "$1" > "$R/request.json"
+    touch "$R/READY"
+    echo "已提交评估请求 #$n（$1）。用 ./evaluate --result $n 查结果。";;
+esac
