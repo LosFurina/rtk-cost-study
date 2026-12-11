@@ -45,6 +45,8 @@ def make_plan(name):
         tasks, arms, slot = split["pools"]["pilot"], ["A0", "A2"], "p1"
     elif name == "devbase":
         tasks, arms, slot = split["pools"]["dev"], ["A0"], "b1"
+    elif name == "mech":
+        tasks, arms, slot = ["sympy__sympy-20590", "django__django-11138"], ["A1", "Z"], "mech2"
     elif name == "main":
         tasks, arms, slot = split["pools"]["main"], ["A0", "A2"], "m1"
     else:

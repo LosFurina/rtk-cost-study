@@ -1,0 +1,21 @@
+{
+ "name": "mech",
+ "blocks": [
+  {
+   "task": "django__django-11138",
+   "arms": [
+    "A1",
+    "Z"
+   ],
+   "slot": "mech2"
+  },
+  {
+   "task": "sympy__sympy-20590",
+   "arms": [
+    "A1",
+    "Z"
+   ],
+   "slot": "mech2"
+  }
+ ]
+}

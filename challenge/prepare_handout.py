@@ -11,7 +11,7 @@ rows = {r["instance_id"]: r for r in json.load(open(ROOT / "verified.json"))}
 dev = split["pools"]["dev"]
 md = ["# 开发题（20 道）", "", "评估用 `./evaluate <题号>`。原版在每道题上的结果见 `baseline/`。", ""]
 for t in dev:
-    md += [f"## {t}", f"仓库：{rows[t]['repo']}", "", "```", rows[t]["problem_statement"].strip(), "```", ""]
+    md += [f"## {t}", f"仓库：{rows[t]['repo']}", "", "~~~~~~~~", rows[t]["problem_statement"].strip(), "~~~~~~~~", ""]
 (HERE / "DEV_TASKS.md").write_text("\n".join(md))
 b = HERE / "baseline"
 shutil.rmtree(b, ignore_errors=True)
