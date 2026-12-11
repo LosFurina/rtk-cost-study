@@ -1,0 +1,17 @@
+*
+!.gitignore
+!README.md
+!LICENSE
+!run.sh
+!meta.py
+!prep.sh
+!grade.py
+!selfcheck.py
+!fetch_dataset.py
+!get_rtk.sh
+!prereg/
+prereg/*
+!prereg/DESIGN.md
+!arms/
+!arms/**
+arms/A2/bin/rtk

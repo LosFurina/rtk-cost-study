@@ -1,0 +1,27 @@
+# rtk-cost-study
+
+RTK 真的能让 Claude Code 的账单变便宜吗？AI 自己能不能写出更省钱的配置？
+
+这是一个**预注册**的实验：先把要测什么、怎么判、什么结果算什么，带时间戳公开在这里，再开跑。结果不论哪种都会发布。
+
+- 预注册（中文）：[prereg/DESIGN.md](prereg/DESIGN.md)。英文版审校后补上。
+- 题集：SWE-bench Verified（固定修订），官方评测脚本判分。
+- 智能体：Claude Code + Claude Sonnet 5.5。
+- 对比组：原版、RTK v1.3.0 官方默认安装、Claude Code 自带的一行设置（`BASH_MAX_OUTPUT_LENGTH=10000`），以及 Claude、GPT、Gemini 各自设计的省钱配置。
+- 修对率是硬门槛：省钱的同时修对率不能明显下降。
+
+> English: a preregistered study of whether RTK (and AI-designed alternatives) lower the actual bill of Claude Code on SWE-bench Verified, with solve rate as a hard guardrail. An English translation of the preregistration will be added after review. RTK maintainers are welcome to review the RTK arm configuration in `arms/A2/` before the main run.
+
+## 仓库内容
+| 路径 | 作用 |
+|---|---|
+| `prereg/DESIGN.md` | 预注册 |
+| `run.sh`、`meta.py` | 跑一次：Claude Code 在宿主沙箱里运行，命令进入题目镜像文件系统执行 |
+| `arms/` | 各组配置（A0 原版、A2 RTK、Z 一行设置、A1 空钩子） |
+| `prep.sh` | 拉题目镜像并解成目录 |
+| `grade.py` | 官方评测脚本判分 |
+| `selfcheck.py` | 环境自检：标准答案必须判对、空补丁必须判错，并量原始测试输出 |
+| `fetch_dataset.py`、`get_rtk.sh` | 取数据集、取 RTK 官方发布包（核对 sha256） |
+
+## 利益声明
+作者是 CSCI 566 一篇课程论文（研究省 token 工具）的作者之一；这个实验也会做成视频。本项目与 Anthropic、OpenAI、Google、RTK 均无关联。

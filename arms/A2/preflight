@@ -1,0 +1,2 @@
+# 钩子必须把 git status 改写成 rtk git status，否则这次不跑
+echo '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git status"}}' | rtk hook claude | grep -q 'rtk git status'
