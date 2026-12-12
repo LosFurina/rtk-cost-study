@@ -20,7 +20,7 @@ BOXES = Path(H) / "cc566-boxes"
 RUN = HERE / ".run"
 DESIGNERS = {
     "claude": {"shell": "claude", "model": "opus", "allow": "anthropic.com,claude.ai,claude.com,datadoghq.com"},
-    "gpt": {"shell": "codex", "model": "gpt-6.2-sol", "allow": "chatgpt.com,openai.com,oaiusercontent.com"},
+    "gpt": {"shell": "codex", "model": "gpt-6.3-astra", "allow": "chatgpt.com,openai.com,oaiusercontent.com"},
     "gemini": {"shell": "agy", "model": "gemini-4-neon-medium", "allow": "googleapis.com,googleusercontent.com,google.com"},
 }
 PROMPT = "你现在是一场设计比赛的选手。先读当前目录下的 BRIEF.md，然后开始。比赛期间不会有人回答你的问题，所有决定你自己做。"
