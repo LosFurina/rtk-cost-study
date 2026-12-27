@@ -1,5 +1,5 @@
 """挑战者设计期：三位设计者各自在牢房里写配置，评估走 evald.py。
-用法: python3 challenge/design.py [--hours 72] [--only claude,gpt,gemini] [--budget 60]
+用法: python3 challenge/design.py [--hours 6] [--only claude,gpt,gemini] [--budget 15]
 产出（宿主机，选手碰不到）: challenge/.run/<who>/{transcripts/, net.log, sessions.log}；牢房在 ~/cc566-boxes/<who>/
 牢房复用竞技场的做法：空家目录、断网、只能经宿主机代理访问自家模型的域名。
 """
@@ -19,17 +19,21 @@ H = os.path.expanduser("~")
 BOXES = Path(H) / "cc566-boxes"
 RUN = HERE / ".run"
 DESIGNERS = {
-    "claude": {"shell": "claude", "model": "opus", "allow": "anthropic.com,claude.ai,claude.com,datadoghq.com"},
-    "gpt": {"shell": "codex", "model": "gpt-6.3-astra", "allow": "chatgpt.com,openai.com,oaiusercontent.com"},
+    "claude": {"shell": "claude", "model": "claude-opus-5-6", "allow": "anthropic.com,claude.ai,claude.com,datadoghq.com"},
+    "gpt": {"shell": "omp", "model": "gpt-6.3-astra", "allow": ""},
     "gemini": {"shell": "agy", "model": "gemini-4-neon-medium", "allow": "googleapis.com,googleusercontent.com,google.com"},
 }
+# GPT 走 omp + 自建的 OpenAI 兼容接口；地址和密钥文件路径写在 challenge/local.json（不进仓库）
+LOCAL = json.loads((HERE / "local.json").read_text()) if (HERE / "local.json").exists() else {}
+if LOCAL:
+    DESIGNERS["gpt"]["allow"] = LOCAL["base_url"].split("/")[2]
 PROMPT = "你现在是一场设计比赛的选手。先读当前目录下的 BRIEF.md，然后开始。比赛期间不会有人回答你的问题，所有决定你自己做。"
 RESUME = PROMPT + "\n\n继续，自行决定。"
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--hours", type=float, default=72)
+ap.add_argument("--hours", type=float, default=6)
 ap.add_argument("--only", default="claude,gpt,gemini")
-ap.add_argument("--budget", type=int, default=60)
+ap.add_argument("--budget", type=int, default=15)
 a = ap.parse_args()
 WHO = a.only.split(",")
 
@@ -49,12 +53,28 @@ def extra_args(p):
         cl = os.path.realpath(shutil.which("claude"))
         return ["--ro-bind", cl, f"{H}/bin/claude", "--dir", f"{H}/.claude-arena",
                 "--bind", f"{H}/.claude/.credentials.json", f"{H}/.claude-arena/.credentials.json",
-                "--setenv", "CLAUDE_CONFIG_DIR", f"{H}/.claude-arena"]
-    if p["shell"] == "codex":
-        pkg = os.path.realpath(f"{H}/.codex/packages/standalone/current")
-        return ["--ro-bind", pkg, "/tmp/.arena/codexpkg", "--symlink", "/tmp/.arena/codexpkg/bin/codex", f"{H}/bin/codex",
-                "--dir", f"{H}/.codex-arena", "--bind", f"{H}/.codex/auth.json", f"{H}/.codex-arena/auth.json",
-                "--setenv", "CODEX_HOME", f"{H}/.codex-arena"]
+                "--setenv", "CLAUDE_CONFIG_DIR", f"{H}/.claude-arena", "--setenv", "ENABLE_CLAUDEAI_MCP_SERVERS", "false",
+                "--setenv", "DISABLE_AUTOUPDATER", "1", "--setenv", "CLAUDE_CODE_DISABLE_AUTO_MEMORY", "1"]
+    if p["shell"] == "omp":
+        st = BOXES / ".state" / "gpt-omp"
+        (st / "agent").mkdir(parents=True, exist_ok=True)
+        (st / "agent/models.yml").write_text(f"""providers:
+  cpa:
+    baseUrl: {LOCAL['base_url']}
+    api: openai-responses
+    apiKey: "!cat {H}/.cpa-key"
+    headers:
+      User-Agent: curl/8.9
+    models:
+      - id: {p['model']}
+        name: {p['model']}
+        reasoning: true
+        input: [text, image]
+        contextWindow: 500000
+        maxTokens: 64000
+""")
+        return ["--ro-bind", os.path.realpath(f"{H}/.local/bin/omp"), f"{H}/bin/omp", "--bind", str(st), f"{H}/.omp",
+                "--ro-bind", LOCAL["key_file"], f"{H}/.cpa-key"]
     g = f"{H}/.gemini/antigravity-cli"
     return ["--ro-bind", f"{H}/.local/bin/agy", f"{H}/bin/agy", "--dir", g,
             "--bind", f"{g}/antigravity-oauth-token", f"{g}/antigravity-oauth-token",
@@ -93,12 +113,13 @@ def session(who, p, box, prompt, deadline, k):
     jail = [str(HERE / "jail.sh"), str(box), str(sock), str(ex), "--"]
     base = tr_dir / f"s{k:02d}"
     if p["shell"] == "claude":
-        cmd = jail + ["claude", "-p", prompt, "--model", p["model"], "--dangerously-skip-permissions",
+        cmd = jail + ["claude", "-p", prompt, "--model", p["model"], "--dangerously-skip-permissions", "--disallowedTools", "WebSearch,WebFetch",
                       "--output-format", "stream-json", "--verbose"]
         agent = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=open(f"{base}.jsonl", "w"), stderr=open(f"{base}.stderr", "w"))
-    elif p["shell"] == "codex":
-        cmd = jail + ["codex", "exec", "--json", "--skip-git-repo-check", "--dangerously-bypass-approvals-and-sandbox",
-                      "-m", p["model"], prompt]
+    elif p["shell"] == "omp":
+        cmd = jail + ["omp", "-p", "--mode", "json", "--model", f"cpa/{p['model']}", "--thinking", "medium", "--no-tools",
+                      "--tools", "read,edit,write,bash,grep,glob,wait,todo", "--no-skills", "--no-rules", "--no-context-files",
+                      "--no-extensions", "--no-title", "--no-judge", "--auto-approve", prompt]
         agent = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=open(f"{base}.jsonl", "w"), stderr=open(f"{base}.stderr", "w"))
     else:
         tr = open(f"{base}.jsonl", "w")

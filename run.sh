@@ -8,7 +8,7 @@
 #   env           KEY=VALUE，每行一个，传给 Claude Code（只许预注册白名单里的键）
 #   preflight     在题目环境里跑的自检，失败则这次不跑（退出码 4）
 set -euo pipefail
-INST="$1"; ARM="$2"; SLOT="$3"; MODEL="${MODEL:-sonnet}"
+INST="$1"; ARM="$2"; SLOT="$3"; MODEL="${MODEL:-claude-sonnet-5-6}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ARMDIR="$HERE/arms/$ARM"; [ -d "$ARMDIR" ] || { echo "没有组别 $ARM"; exit 2; }
 ROOTFS="$HERE/cache/$INST/rootfs"
@@ -18,9 +18,9 @@ RUN="$HERE/runs/$INST/$ARM-$SLOT"
 mkdir -p "$RUN"/{home/.claude,ov/up/root,ov/wk,opt,armbin}
 cp -a --reflink=auto "$ROOTFS/testbed" "$RUN/testbed"
 H="$HOME"
-CB="$HERE/pinned/claude-2.1.345"  # 锁定版本（预注册），不跟宿主机自动更新；sha256 见 pinned/
+CB="$HERE/pinned/claude-2.1.358"  # 锁定版本（预注册），不跟宿主机自动更新；sha256 见 pinned/
 REAL_CRED="$H/.claude/.credentials.json"
-ENV_WHITELIST='^(BASH_MAX_OUTPUT_LENGTH|BASH_DEFAULT_TIMEOUT_MS|BASH_MAX_TIMEOUT_MS|MAX_MCP_OUTPUT_TOKENS)$'
+ENV_WHITELIST='^(BASH_MAX_OUTPUT_LENGTH|TASK_MAX_OUTPUT_LENGTH|CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS|BASH_DEFAULT_TIMEOUT_MS|BASH_MAX_TIMEOUT_MS|MAX_MCP_OUTPUT_TOKENS)$'  # 与 challenge/validate.py 一致
 
 [ -d "$ARMDIR/claude-home" ] && cp -a "$ARMDIR/claude-home/." "$RUN/home/.claude/"
 [ -d "$ARMDIR/taskhome" ] && cp -a "$ARMDIR/taskhome/." "$RUN/ov/up/root/"

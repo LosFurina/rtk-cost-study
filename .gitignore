@@ -12,6 +12,7 @@
 !prereg/
 prereg/*
 !prereg/DESIGN.md
+!prereg/DESIGN_v2.md
 !arms/
 !arms/**
 arms/A2/bin/rtk
@@ -36,5 +37,6 @@ challenge/*
 !pinned/
 pinned/*
 !pinned/claude-2.1.345.sha256
+!pinned/claude-2.1.358.sha256
 !plans/
 !plans/*.json

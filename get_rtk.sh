@@ -1,9 +1,9 @@
 #!/bin/bash
-# 取 RTK v1.3.0 官方 x86_64 musl 发布包，核对 sha256 后放到 arms/A2/bin/rtk
+# 取 RTK v1.4.0 官方 x86_64 musl 发布包，核对 sha256 后放到 arms/A2/bin/rtk
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-URL=https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-x86_64-unknown-linux-musl.tar.gz
-SHA=cdef84131115926a1a9c42aa4ec24cdadfac430d757f90424d3c07876aa83163
+URL=https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz
+SHA=de84bd34266d0bcf78b7a33c94e603611ad29df3eacf8cc24cec411466d141c9
 T=$(mktemp -d); trap 'rm -rf "${T:?}"' EXIT
 curl -fsSL "$URL" -o "$T/rtk.tgz"
 echo "$SHA  $T/rtk.tgz" | sha256sum -c -

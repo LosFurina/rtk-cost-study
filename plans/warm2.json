@@ -1,0 +1,22 @@
+{
+ "name": "warm2",
+ "blocks": [
+  {
+   "task": "sympy__sympy-20590",
+   "arms": [
+    "Z",
+    "A2",
+    "A0"
+   ],
+   "slot": "w2"
+  },
+  {
+   "task": "django__django-11138",
+   "arms": [
+    "A2",
+    "A0"
+   ],
+   "slot": "w2"
+  }
+ ]
+}

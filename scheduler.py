@@ -47,6 +47,13 @@ def make_plan(name):
         tasks, arms, slot = split["pools"]["dev"], ["A0"], "b1"
     elif name == "mech":
         tasks, arms, slot = ["sympy__sympy-20590", "django__django-11138"], ["A1", "Z"], "mech2"
+    elif name == "warm2":  # v3 热身：换了 Claude Code、RTK、Sonnet 版本后确认流程能跑，不计入结果
+        for t, arms in (("sympy__sympy-20590", ["A0", "A2", "Z"]), ("django__django-11138", ["A0", "A2"])):
+            rng.shuffle(arms)
+            blocks.append({"task": t, "arms": arms, "slot": "w2"})
+        tasks, arms, slot = [], [], ""
+    elif name == "final30":  # v3 决赛：从留出 150 题里按种子抽 30 题，6 组同场
+        tasks, arms, slot = rng.sample(split["pools"]["holdout"], 30), ["A0", "A2", "Z", "C", "G", "M"], "f1"
     elif name == "main":
         tasks, arms, slot = split["pools"]["main"], ["A0", "A2"], "m1"
     else:

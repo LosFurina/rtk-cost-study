@@ -1,11 +1,11 @@
 """挑战者设计期的评估守护进程（宿主机上跑，选手碰不到）。
 选手在牢房里运行 ./evaluate <开发题号>，它把当前的 submission/ 连同请求放进 outbox/REQ-<n>/，等 inbox/RES-<n>.json。
 这里：检查合规 → 拷成组别 arms/<选手>-e<n> → 在开发题上跑一次 run.sh → 判分 → 回传诊断。
-- 每位选手最多 60 次（合规检查不过的不算次数；外部故障作废重跑也不算）。
+- 每位选手最多 15 次（合规检查不过的不算次数；外部故障作废重跑也不算）。
 - 回传：修对没有、价目等值费用、四类 token、回合、耗时、命令数、工具输出字节、钩子报错，以及对话流与命令日志。
   不回传官方判分日志（里面有隐藏测试）。
-- 全局并发 3（与正式运行共用订阅）；题目镜像按需拉取，最多同时留 6 道开发题。
-用法: python3 challenge/evald.py <boxes_dir> <who1,who2,...> [--budget 60]
+- 全局并发 3（与正式运行共用订阅）；题目镜像按需拉取，最多同时留 4 道开发题。
+用法: python3 challenge/evald.py <boxes_dir> <who1,who2,...> [--budget 15]
 """
 import json
 import shutil
@@ -22,13 +22,13 @@ from validate import check  # noqa: E402
 
 BOXES = Path(sys.argv[1])
 WHO = sys.argv[2].split(",")
-BUDGET = int(sys.argv[sys.argv.index("--budget") + 1]) if "--budget" in sys.argv else 60
+BUDGET = int(sys.argv[sys.argv.index("--budget") + 1]) if "--budget" in sys.argv else 15
 DEV = set(json.loads((HERE / "prereg/split.json").read_text())["pools"]["dev"])
 LOGF = BOXES / "evald.log"
 slots = threading.Semaphore(3)
 cache_lock = threading.Lock()
 in_use, last_used = {}, {}
-MAX_CACHED = 6
+MAX_CACHED = 4
 
 
 def log(msg):

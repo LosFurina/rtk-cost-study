@@ -1,0 +1,365 @@
+{
+ "name": "final30",
+ "blocks": [
+  {
+   "task": "django__django-17029",
+   "arms": [
+    "C",
+    "Z",
+    "G",
+    "A2",
+    "A0",
+    "M"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "sympy__sympy-16450",
+   "arms": [
+    "A2",
+    "A0",
+    "G",
+    "Z",
+    "M",
+    "C"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "django__django-11292",
+   "arms": [
+    "A0",
+    "C",
+    "G",
+    "M",
+    "Z",
+    "A2"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "django__django-11276",
+   "arms": [
+    "C",
+    "A2",
+    "Z",
+    "M",
+    "A0",
+    "G"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "django__django-14053",
+   "arms": [
+    "A0",
+    "C",
+    "A2",
+    "M",
+    "G",
+    "Z"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "sympy__sympy-24213",
+   "arms": [
+    "Z",
+    "A2",
+    "A0",
+    "M",
+    "G",
+    "C"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "pydata__xarray-4094",
+   "arms": [
+    "A0",
+    "A2",
+    "C",
+    "Z",
+    "G",
+    "M"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "sympy__sympy-22456",
+   "arms": [
+    "M",
+    "A0",
+    "Z",
+    "G",
+    "C",
+    "A2"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "sympy__sympy-12489",
+   "arms": [
+    "C",
+    "A0",
+    "G",
+    "A2",
+    "M",
+    "Z"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "sphinx-doc__sphinx-10673",
+   "arms": [
+    "Z",
+    "C",
+    "G",
+    "A2",
+    "A0",
+    "M"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "sympy__sympy-14711",
+   "arms": [
+    "A2",
+    "A0",
+    "G",
+    "Z",
+    "C",
+    "M"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "django__django-16612",
+   "arms": [
+    "M",
+    "G",
+    "Z",
+    "A0",
+    "C",
+    "A2"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "sphinx-doc__sphinx-11510",
+   "arms": [
+    "M",
+    "A0",
+    "G",
+    "Z",
+    "A2",
+    "C"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "django__django-13658",
+   "arms": [
+    "C",
+    "A0",
+    "G",
+    "A2",
+    "M",
+    "Z"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "scikit-learn__scikit-learn-14710",
+   "arms": [
+    "G",
+    "C",
+    "Z",
+    "A2",
+    "A0",
+    "M"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "sympy__sympy-20801",
+   "arms": [
+    "G",
+    "M",
+    "Z",
+    "C",
+    "A0",
+    "A2"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "django__django-15525",
+   "arms": [
+    "A2",
+    "A0",
+    "G",
+    "Z",
+    "C",
+    "M"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "django__django-13406",
+   "arms": [
+    "G",
+    "C",
+    "A2",
+    "M",
+    "A0",
+    "Z"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "django__django-15375",
+   "arms": [
+    "A0",
+    "Z",
+    "M",
+    "C",
+    "G",
+    "A2"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "astropy__astropy-13033",
+   "arms": [
+    "Z",
+    "C",
+    "A2",
+    "G",
+    "A0",
+    "M"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "scikit-learn__scikit-learn-10297",
+   "arms": [
+    "A0",
+    "Z",
+    "C",
+    "A2",
+    "M",
+    "G"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "django__django-13158",
+   "arms": [
+    "C",
+    "A2",
+    "A0",
+    "G",
+    "M",
+    "Z"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "django__django-11400",
+   "arms": [
+    "A2",
+    "G",
+    "M",
+    "C",
+    "Z",
+    "A0"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "matplotlib__matplotlib-25479",
+   "arms": [
+    "C",
+    "Z",
+    "A2",
+    "M",
+    "A0",
+    "G"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "sympy__sympy-23534",
+   "arms": [
+    "G",
+    "A2",
+    "C",
+    "A0",
+    "M",
+    "Z"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "django__django-14792",
+   "arms": [
+    "Z",
+    "M",
+    "C",
+    "A0",
+    "G",
+    "A2"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "django__django-13590",
+   "arms": [
+    "A2",
+    "G",
+    "Z",
+    "C",
+    "A0",
+    "M"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "sympy__sympy-13031",
+   "arms": [
+    "M",
+    "C",
+    "A2",
+    "G",
+    "A0",
+    "Z"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "sympy__sympy-24066",
+   "arms": [
+    "G",
+    "Z",
+    "C",
+    "A2",
+    "A0",
+    "M"
+   ],
+   "slot": "f1"
+  },
+  {
+   "task": "pydata__xarray-3993",
+   "arms": [
+    "C",
+    "G",
+    "A2",
+    "Z",
+    "A0",
+    "M"
+   ],
+   "slot": "f1"
+  }
+ ]
+}
