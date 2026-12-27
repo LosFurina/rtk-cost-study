@@ -25,7 +25,6 @@ WHO = sys.argv[2].split(",")
 BUDGET = int(sys.argv[sys.argv.index("--budget") + 1]) if "--budget" in sys.argv else 15
 DEV = set(json.loads((HERE / "prereg/split.json").read_text())["pools"]["dev"])
 LOGF = BOXES / "evald.log"
-slots = threading.Semaphore(3)
 cache_lock = threading.Lock()
 in_use, last_used = {}, {}
 MAX_CACHED = 4
@@ -104,8 +103,8 @@ def handle(who, req_dir: Path):
         res = run_eval(who, n, task, sub, v)
         ok = True
     finally:
-        if not ok:
-            add_used(who, -1)
+        if not ok and not (S.run_dir(task, f"{who}-e{n}", "d1") / "meta.json").exists():
+            add_used(who, -1)  # 模型没跑起来才退次数
     res_path.write_text(json.dumps(res, ensure_ascii=False, indent=1))
     log(f"{who} #{n} {task} 完成（已用 {used(who)}/{BUDGET}）")
     evict()
@@ -123,15 +122,14 @@ def run_eval(who, n, task, sub, v):
         in_use[task] = in_use.get(task, 0) + 1
     try:
         S.ensure_prep(task)
-        with slots:
-            S.do_one(task, arm, "d1")
+        S.do_one(task, arm, "d1")
     finally:
         with cache_lock:
             in_use[task] -= 1
             last_used[task] = time.time()
     rd = S.run_dir(task, arm, "d1")
     meta = json.loads((rd / "meta.json").read_text())
-    grade = json.loads((rd / "grade.json").read_text())
+    grade = json.loads((rd / "decision.json").read_text())
     out_dir = BOXES / who / "inbox" / f"RES-{n}"
     out_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy(rd / "stream.jsonl", out_dir / "transcript.jsonl")
@@ -142,7 +140,7 @@ def run_eval(who, n, task, sub, v):
     res = {"ok": True, "counted": True, "task": task, "evals_used": used(who), "evals_left": BUDGET - used(who),
            "resolved": grade["resolved"], "cost_usd": meta["cost_usd"],
            "tokens": {k: u.get(k) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")},
-           "num_turns": meta["num_turns"], "wall_s": meta["wall_s"], "end_reason": meta.get("subtype"),
+           "counted_as_failed": grade["why"] or None, "num_turns": meta["num_turns"], "wall_s": meta["wall_s"], "end_reason": meta.get("subtype"),
            "shell_commands": meta["shell_commands"], "tool_result_chars": tool_bytes(rd / "stream.jsonl"),
            "stderr_tail": (rd / "stderr.txt").read_text(errors="replace")[-2000:],
            "files": f"inbox/RES-{n}/"}
@@ -150,30 +148,40 @@ def run_eval(who, n, task, sub, v):
 
 
 def main():
-    busy = set()
+    """每家一条先进先出的队；最多同时跑 3 个，空位先给正在跑得最少的那家，打平就轮流。"""
+    pend = {w: [] for w in WHO}
+    running = {w: 0 for w in WHO}
+    last = {w: 0.0 for w in WHO}
+    seen = set()
     log(f"评估服务启动：{WHO}，每人 {BUDGET} 次，开发题 {len(DEV)} 道")
-    while True:
-        for who in WHO:
-            ob = BOXES / who / "outbox"
-            for req in sorted(ob.glob("REQ-*")):
-                if not (req / "READY").exists() or req in busy:
-                    continue
-                busy.add(req)
 
-                def go(w=who, r=req):
-                    try:
-                        handle(w, r)
-                    except Exception as e:  # noqa: BLE001
-                        n = r.name.split("-", 1)[1]
-                        (BOXES / w / "inbox" / f"RES-{n}.json").write_text(json.dumps(
-                            {"ok": False, "counted": False, "errors": [f"评估服务内部错误，可重新提交: {e!r}"]}, ensure_ascii=False))
-                        log(f"{w} {r.name} 内部错误 {e!r}")
-                    finally:
-                        dst = BOXES / w / ".done" / r.name
-                        dst.parent.mkdir(exist_ok=True)
-                        shutil.move(str(r), dst)
-                threading.Thread(target=go, daemon=True).start()
-        time.sleep(3)
+    def go(w, r):
+        try:
+            handle(w, r)
+        except Exception as e:  # noqa: BLE001
+            n = r.name.split("-", 1)[1]
+            (BOXES / w / "inbox" / f"RES-{n}.json").write_text(json.dumps(
+                {"ok": False, "counted": False, "errors": [f"评估服务内部错误，可重新提交: {e!r}"]}, ensure_ascii=False))
+            log(f"{w} {r.name} 内部错误 {e!r}")
+        finally:
+            dst = BOXES / w / ".done" / r.name
+            dst.parent.mkdir(exist_ok=True)
+            shutil.move(str(r), dst)
+            running[w] -= 1
+
+    while True:
+        for w in WHO:
+            for r in sorted((BOXES / w / "outbox").glob("REQ-*")):
+                if (r / "READY").exists() and r not in seen:
+                    seen.add(r)
+                    pend[w].append(r)
+                    log(f"{w} {r.name} 排队")
+        while sum(running.values()) < 3 and any(pend.values()):
+            w = min((x for x in WHO if pend[x]), key=lambda x: (running[x], last[x]))
+            running[w] += 1
+            last[w] = time.time()
+            threading.Thread(target=go, args=(w, pend[w].pop(0)), daemon=True).start()
+        time.sleep(2)
 
 
 if __name__ == "__main__":

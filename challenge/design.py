@@ -95,6 +95,9 @@ def setup_box(who):
     shutil.copytree(HERE / "baseline", box / "work/baseline")
     shutil.copy(HERE / "evaluate", box / "evaluate")
     os.chmod(box / "evaluate", 0o755)
+    shutil.copy(box / "evaluate", box / "work/evaluate")
+    (RUN / who).mkdir(parents=True, exist_ok=True)
+    (RUN / who / "START").write_text(str(time.time()))  # 计时以牢房外这份为准
     (box / "work/START").write_text(datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S CST\n"))
     return box
 
@@ -143,8 +146,7 @@ def session(who, p, box, prompt, deadline, k):
 def designer(who):
     p = DESIGNERS[who]
     box = setup_box(who)
-    start = datetime.datetime.strptime((box / "work/START").read_text().strip().replace(" CST", ""), "%Y-%m-%d %H:%M:%S")
-    deadline = start.timestamp() + a.hours * 3600
+    deadline = float((RUN / who / "START").read_text()) + a.hours * 3600
     k = len(list((RUN / who / "transcripts").glob("s*.jsonl"))) if (RUN / who / "transcripts").exists() else 0
     while time.time() < deadline:
         if (box / "work/submission/FINAL").exists():
@@ -175,7 +177,7 @@ if __name__ == "__main__":
     ts = [threading.Thread(target=designer, args=(w,)) for w in WHO]
     for t in ts:
         t.start()
-        time.sleep(10)
+        time.sleep(1)
     for t in ts:
         t.join()
     # 等队列里的评估跑完

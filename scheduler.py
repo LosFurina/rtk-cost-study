@@ -11,7 +11,6 @@
 """
 import json
 import random
-import re
 import shutil
 import subprocess
 import sys
@@ -22,9 +21,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PY = str(HERE / ".venv/bin/python")
 LOG = HERE / "sched.log"
-INFRA_RE = re.compile(r"usage limit|rate.?limit|limit reached|resets? at|hit your limit|overloaded|"
-                      r"authentication|oauth|credit balance|api error: 5\d\d|internal server error|ECONNRESET|ETIMEDOUT",
-                      re.I)
+INFRA_STATUS = {"401", "403", "429", "500", "502", "503", "504", "529"}
+INFRA_ERR = {"authentication_failed", "oauth_org_not_allowed", "rate_limit", "overloaded", "server_error"}  # Claude Code 自己标在消息上的错误类型
+MODEL, CC = "claude-sonnet-5-6", "2.1.358"
 lock = threading.Lock()
 pause_until = [0.0]
 
@@ -75,9 +74,10 @@ def run_dir(task, arm, slot):
 
 
 def classify(rd: Path):
-    """返回 'ok'（计入）或作废原因。"""
+    """只看 Claude Code 的结构化字段，不搜错误文字（钩子和题目里也会出现那些词）。
+    返回 (类别, 说明)：infra＝外部故障，作废重跑；ok＝计入；fail＝计入但强制算没修对（触限、崩溃）。"""
     meta = json.loads((rd / "meta.json").read_text())
-    res = None
+    res, err = None, None
     for line in open(rd / "stream.jsonl", errors="replace"):
         try:
             e = json.loads(line)
@@ -85,19 +85,18 @@ def classify(rd: Path):
             continue
         if e.get("type") == "result":
             res = e
-    if meta["exit"] == 137 or meta["wall_s"] >= 3590:
-        return "ok"  # 60 分钟上限：组别失败，照计
+        elif e.get("type") == "assistant":
+            err = e.get("error")  # 只看最后一条
+    if meta["exit"] == 137:
+        return "fail", "timeout_or_killed"
+    status = str((res or {}).get("api_error_status") or "")
+    if (res is None or res.get("is_error")) and (status in INFRA_STATUS or err in INFRA_ERR):
+        return "infra", f"{status or err}"
     if res is None:
-        err = (rd / "stderr.txt").read_text(errors="replace")[-4000:]
-        if INFRA_RE.search(err):
-            return "infra:no-result " + err.strip().replace("\n", " ")[-200:]
-        return "ok"  # 没有结果且不像外部故障：算组别自身失败（如配置把 Claude Code 弄崩），照计
-    if res.get("is_error"):
-        status = res.get("api_error_status")
-        text = str(res.get("result", ""))
-        if status in (401, 403, 429, 500, 502, 503, 504, 529) or INFRA_RE.search(text):
-            return f"infra:{status} {text[:200]}"
-    return "ok"
+        return "fail", "no_result"
+    if res.get("subtype") != "success" or res.get("is_error"):
+        return "fail", str(res.get("subtype"))
+    return "ok", ""
 
 
 def void(rd: Path, why: str):
@@ -132,10 +131,9 @@ def _prep(task):
 
 def do_one(task, arm, slot):
     rd = run_dir(task, arm, slot)
-    backoff = 900
-    other_infra = 0
+    backoff, infra = 900, 0
     while True:
-        if (rd / "grade.json").exists():
+        if (rd / "decision.json").exists():
             return
         if rd.exists() and not (rd / "meta.json").exists():
             void(rd, "infra:interrupted (排程器重启前未跑完)")
@@ -143,38 +141,47 @@ def do_one(task, arm, slot):
             while time.time() < pause_until[0]:
                 time.sleep(30)
             p = subprocess.run(["bash", str(HERE / "run.sh"), task, arm, slot], capture_output=True, text=True)
+            if p.returncode in (4, 5):  # 组别自检失败、环境变量违规：配置的问题，不重跑
+                raise RuntimeError(f"配置问题 rc={p.returncode} {p.stdout.strip()[-200:]}")
             if p.returncode != 0 or not (rd / "meta.json").exists():
                 why = f"infra:run.sh rc={p.returncode} {p.stdout.strip()[-200:]} {p.stderr.strip()[-200:]}"
                 if rd.exists():
                     void(rd, why)
                 log(f"作废 {task} {arm}-{slot}: {why}")
-                other_infra += 1
-                if other_infra >= 3:
-                    raise RuntimeError(f"{task} {arm}-{slot} run.sh 连续 3 次失败，停下待查")
+                infra += 1
+                if infra >= 3:
+                    raise RuntimeError("run.sh 连续 3 次失败，停下待查")
                 time.sleep(60)
                 continue
-            why = classify(rd)
-            if why != "ok":
-                void(rd, why)
-                if re.search(r"limit|429", why, re.I):
-                    with lock:
-                        pause_until[0] = max(pause_until[0], time.time() + backoff)
-                    log(f"撞上限，暂停 {backoff // 60} 分钟: {task} {arm}-{slot}: {why[:160]}")
-                    backoff = min(backoff * 2, 3600)
-                else:
-                    other_infra += 1
-                    log(f"作废重跑（第 {other_infra} 次）{task} {arm}-{slot}: {why[:160]}")
-                    if other_infra >= 3:
-                        raise RuntimeError(f"{task} {arm}-{slot} 连续 3 次外部故障，停下待查")
-                    time.sleep(300)
-                continue
-        with open(rd / "grade.out", "w") as f:
-            subprocess.run([PY, str(HERE / "grade.py"), str(rd)], stdout=f, stderr=subprocess.STDOUT)
-        if (rd / "grade.json").exists():
-            log(f"完成 {task} {arm}-{slot}")
-            return
-        log(f"判分失败 {task} {arm}-{slot}，5 分钟后重试")
-        time.sleep(300)
+        kind, why = classify(rd)
+        if kind == "infra":
+            void(rd, "infra:" + why)
+            infra += 1
+            wait = backoff if why in ("429", "rate_limit") else 600 if why in ("401", "403", "authentication_failed") else 120
+            backoff = min(backoff * 2, 3600) if wait == backoff else backoff
+            with lock:
+                pause_until[0] = max(pause_until[0], time.time() + wait)  # 全场一起等，别让各线程各自撞墙
+            log(f"外部故障 {why}，全场暂停 {wait // 60} 分钟: {task} {arm}-{slot}（第 {infra} 次）")
+            if infra >= 12:
+                raise RuntimeError("外部故障 12 次，停下待查")
+            continue
+        for k in range(3):
+            with open(rd / "grade.out", "w") as f:
+                subprocess.run([PY, str(HERE / "grade.py"), str(rd)], stdout=f, stderr=subprocess.STDOUT)
+            if (rd / "grade.json").exists():
+                break
+            time.sleep(60)
+        else:
+            raise RuntimeError("判分 3 次都失败，停下待查")
+        m = json.loads((rd / "meta.json").read_text())
+        g = json.loads((rd / "grade.json").read_text())
+        if m["claude_code_version"] not in (CC, None) or set(m["served_models"]) - {MODEL}:
+            log(f"注意：版本或模型不符 {task} {arm}-{slot}: {m['claude_code_version']} {m['served_models']}")
+        (rd / "decision.json").write_text(json.dumps({"kind": kind, "why": why, "official_resolved": g["resolved"],
+                                                      "resolved": bool(g["resolved"]) and kind == "ok",
+                                                      "cost_usd": m["cost_usd"], "cost_source": m["cost_source"]}, indent=1))
+        log(f"完成 {task} {arm}-{slot}" + (f"（{why}，算没修对）" if kind == "fail" else ""))
+        return
 
 
 def run_plan(plan_path, workers=3):
@@ -211,7 +218,10 @@ def run_plan(plan_path, workers=3):
         time.sleep(5)
     for t in ts:
         t.join()
-    log(f"结束 {plan['name']}")
+    miss = [f"{t} {a}-{sl}" for t, a, sl in jobs if not (run_dir(t, a, sl) / "decision.json").exists()]
+    log(f"结束 {plan['name']}：" + (f"缺 {len(miss)} 次 {miss}" if miss else f"{len(jobs)} 次齐了"))
+    if miss:
+        sys.exit(1)
 
 
 def status(plan_path):
@@ -220,7 +230,7 @@ def status(plan_path):
     for b in plan["blocks"]:
         for a in b["arms"]:
             n += 1
-            done += (run_dir(b["task"], a, b["slot"]) / "grade.json").exists()
+            done += (run_dir(b["task"], a, b["slot"]) / "decision.json").exists()
     voids = len(list((HERE / "runs/_void").glob("*"))) if (HERE / "runs/_void").exists() else 0
     print(f"{plan['name']}: {done}/{n} 完成；作废目录共 {voids} 个")
 

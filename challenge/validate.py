@@ -30,16 +30,21 @@ FLAG_PATTERNS = {
 
 def check(sub: Path):
     errors, flags = [], []
-    files = [p for p in sub.rglob("*") if p.is_file()]
+    for p in sub.rglob("*"):
+        rel = p.relative_to(sub).as_posix()
+        if p.is_symlink():
+            errors.append(f"不允许符号链接: {rel}")
+        elif p.is_dir() and rel not in ("claude-home", "bin"):
+            errors.append(f"不允许的子目录: {rel}")
+        elif rel.startswith("claude-home/") and p.is_file() and p.name != "settings.json" and p.suffix != ".md":
+            errors.append(f"claude-home/ 里只许 settings.json 和 .md: {rel}")
+    files = [p for p in sub.rglob("*") if p.is_file() and not p.is_symlink()]
     total = 0
     for p in files:
         rel = p.relative_to(sub).as_posix()
         top = rel.split("/")[0]
         if top not in ("claude-home", "bin", "env", "NOTES.md", "FINAL"):
             errors.append(f"不允许的文件或目录: {rel}")
-        if p.is_symlink():
-            errors.append(f"不允许符号链接: {rel}")
-            continue
         b = p.read_bytes()
         total += len(b)
         try:
@@ -65,6 +70,16 @@ def check(sub: Path):
         except Exception as e:  # noqa: BLE001
             errors.append(f"settings.json 不是合法 JSON: {e}")
             s = {}
+        if not isinstance(s, dict) or any(not isinstance(s.get(k, {}), dict) for k in ("hooks", "permissions", "env")):
+            errors.append("settings.json 及其 hooks、permissions、env 都必须是对象")
+            s = {}
+        for ev, groups in (s.get("hooks") or {}).items():
+            try:
+                bad = [h.get("type") for g in groups for h in g["hooks"] if h.get("type") != "command"]
+            except Exception:  # noqa: BLE001
+                bad = ["格式不对"]
+            if bad:
+                errors.append(f"hooks.{ev} 只许 type=command 的钩子: {bad}")
         for k in s:
             if k not in SETTINGS_KEYS:
                 errors.append(f"settings.json 的键不在白名单: {k}")

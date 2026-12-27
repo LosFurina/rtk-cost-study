@@ -27,7 +27,7 @@ ENV_WHITELIST='^(BASH_MAX_OUTPUT_LENGTH|TASK_MAX_OUTPUT_LENGTH|CLAUDE_CODE_FILE_
 [ -d "$ARMDIR/bin" ] && cp -a "$ARMDIR/bin/." "$RUN/armbin/"
 ARMENV=()
 if [ -f "$ARMDIR/env" ]; then
-  while IFS='=' read -r k v; do
+  while IFS='=' read -r k v || [ -n "$k" ]; do
     [ -z "$k" ] && continue
     [[ "$k" =~ $ENV_WHITELIST ]] || { echo "环境变量 $k 不在白名单"; rm -rf "${RUN:?}"; exit 5; }
     ARMENV+=(--setenv "$k" "$v")
@@ -42,7 +42,7 @@ t0=$(date +%s.%N)
 bwrap --overlay-src /opt/cc566/rootfs --overlay /opt/cc566/ov/up /opt/cc566/ov/wk / \
   --bind /testbed /testbed --bind /tmp /tmp --ro-bind /opt/cc566/armbin /opt/arm/bin \
   --ro-bind /etc/resolv.conf /etc/resolv.conf \
-  --proc /proc --dev /dev --unshare-pid --die-with-parent --chdir "$PWD" \
+  --proc /proc --dev /dev --unshare-pid --unshare-net --die-with-parent --chdir "$PWD" \
   --clearenv --setenv PATH /opt/arm/bin:/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
   --setenv HOME /root --setenv LANG C.UTF-8 --setenv TERM dumb /bin/bash -c "$1"
 rc=$?
@@ -69,6 +69,7 @@ if [ -f "$ARMDIR/preflight" ]; then
   rm -rf "${RUN:?}/pf"
 fi
 
+BASE=$(git -C "$RUN/testbed" rev-parse HEAD)
 START=$(date +%s)
 set +e
 timeout -s KILL 3600 bwrap \
@@ -82,7 +83,7 @@ timeout -s KILL 3600 bwrap \
   --ro-bind "$RUN/armbin" /opt/cc566/armbin --bind "$RUN/log" /opt/cc566/log \
   --unshare-pid --die-with-parent --new-session \
   --setenv HOME $H --setenv PATH /usr/local/bin:/usr/bin --setenv CLAUDE_CODE_SHELL_PREFIX /opt/cc566/envsh \
-  --setenv DISABLE_AUTOUPDATER 1 --setenv CLAUDE_CODE_DISABLE_AUTO_MEMORY 1 --setenv ENABLE_CLAUDEAI_MCP_SERVERS false \
+  --setenv DISABLE_AUTOUPDATER 1 --setenv CLAUDE_CODE_DISABLE_AUTO_MEMORY 1 --setenv CLAUDE_CODE_DISABLE_BACKGROUND_TASKS 1 --setenv ENABLE_CLAUDEAI_MCP_SERVERS false \
   "${ARMENV[@]}" \
   --chdir /testbed \
   /opt/cc566/claude -p "$PROMPT" --model "$MODEL" --output-format stream-json --verbose \
@@ -91,7 +92,9 @@ timeout -s KILL 3600 bwrap \
 CODE=$?
 set -e
 END=$(date +%s)
-git -C "$RUN/testbed" -c core.fileMode=false diff > "$RUN/patch.diff" || true
+# 新建的、已暂存的、已提交的改动都算（仓库 .gitignore 忽略的除外）
+git -C "$RUN/testbed" add -A || true
+git -C "$RUN/testbed" -c core.fileMode=false diff --cached "$BASE" > "$RUN/patch.diff" || true
 python3 "$HERE/meta.py" "$RUN" "$INST" "$ARM" "$SLOT" "$MODEL" "$CODE" "$START" "$END"
 # 留下：对话流、会话记录、命令日志、RTK 统计与回溯库；删掉：可重建的题目副本和可写层其余部分
 [ -d "$RUN/ov/up/root/.local/share/rtk" ] && cp -a "$RUN/ov/up/root/.local/share/rtk" "$RUN/rtk-share"

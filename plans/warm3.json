@@ -1,0 +1,12 @@
+{
+ "name": "warm3",
+ "blocks": [
+  {
+   "task": "django__django-11138",
+   "arms": [
+    "A2"
+   ],
+   "slot": "w3"
+  }
+ ]
+}
