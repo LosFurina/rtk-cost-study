@@ -40,3 +40,7 @@ pinned/*
 !pinned/claude-2.1.358.sha256
 !plans/
 !plans/*.json
+!prereg/audits/
+!prereg/audits/*.md
+!prereg/submissions.sha256
+!analyze_final.py

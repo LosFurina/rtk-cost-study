@@ -10,14 +10,16 @@ RTK 真的能让 Claude Code 的账单变便宜吗？AI 自己能不能写出更
 - 对比组：原版、RTK v1.4.0 官方默认安装、Claude Code 自带的一行设置（`BASH_MAX_OUTPUT_LENGTH=10000`），以及 Claude Opus 5.6、GPT-6.3 Astra、Gemini 4 neon 各自设计的省钱配置。
 - 修对率是硬门槛：省钱的同时修对率不能明显下降。
 
-> English: a preregistered study of whether RTK (and AI-designed alternatives) lower the actual bill of Claude Code on SWE-bench Verified, with solve rate as a hard guardrail. An English translation of the preregistration will be added after review. RTK maintainers are welcome to review the RTK arm configuration in `arms/A2/` before the main run.
+> English: a preregistered study of whether RTK (and AI-designed alternatives) lower the actual bill of Claude Code on SWE-bench Verified, with solve rate as a hard guardrail. An English translation of the preregistration will be added after review. The RTK arm in `arms/A2/` is the unmodified output of the official installer; if you spot a setup error, please open an issue.
 
 ## 仓库内容
 | 路径 | 作用 |
 |---|---|
 | `prereg/DESIGN.md` | 预注册 |
 | `run.sh`、`meta.py` | 跑一次：Claude Code 在宿主沙箱里运行，命令进入题目镜像文件系统执行 |
-| `arms/` | 各组配置（A0 原版、A2 RTK、Z 一行设置、A1 空钩子） |
+| `arms/` | 各组配置（A0 原版、A2 RTK、Z 一行设置、A1 空钩子、C Claude、G GPT、M Gemini） |
+| `prereg/audits/`、`prereg/submissions.sha256` | 赛前审计、裁定和各组配置的哈希 |
+| `analyze_final.py` | 决赛统计（看到成绩之前写定） |
 | `prep.sh` | 拉题目镜像并解成目录 |
 | `grade.py` | 官方评测脚本判分 |
 | `selfcheck.py` | 环境自检：标准答案必须判对、空补丁必须判错，并量原始测试输出 |
