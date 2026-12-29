@@ -49,3 +49,5 @@ pinned/*
 !analyze_extra.py
 # 选手设计过程中的每一版草稿不入库
 arms/*-e1*/
+!results/
+!results/*.csv

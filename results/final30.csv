@@ -1,0 +1,181 @@
+task,arm,arm_name,cost_usd,resolved,cost_source
+django__django-17029,A0,原版,0.069392,1,cli
+django__django-17029,A2,RTK,0.085693,1,cli
+django__django-17029,Z,只调输出上限,0.087918,1,cli
+django__django-17029,C,Claude 配置,0.040863,1,cli
+django__django-17029,G,GPT 配置,0.045975,1,cli
+django__django-17029,M,Gemini 配置,0.103701,1,cli
+sympy__sympy-16450,A0,原版,0.136339,1,cli
+sympy__sympy-16450,A2,RTK,0.126529,1,cli
+sympy__sympy-16450,Z,只调输出上限,0.101663,1,cli
+sympy__sympy-16450,C,Claude 配置,0.039371,1,cli
+sympy__sympy-16450,G,GPT 配置,0.120636,1,cli
+sympy__sympy-16450,M,Gemini 配置,0.073798,1,cli
+django__django-11292,A0,原版,0.197748,1,cli
+django__django-11292,A2,RTK,0.188942,1,cli
+django__django-11292,Z,只调输出上限,0.217487,1,cli
+django__django-11292,C,Claude 配置,0.081268,1,cli
+django__django-11292,G,GPT 配置,0.156245,1,cli
+django__django-11292,M,Gemini 配置,0.107316,1,cli
+django__django-11276,A0,原版,0.299922,1,cli
+django__django-11276,A2,RTK,0.231509,1,cli
+django__django-11276,Z,只调输出上限,0.350935,1,cli
+django__django-11276,C,Claude 配置,0.11248,1,cli
+django__django-11276,G,GPT 配置,0.08287,1,cli
+django__django-11276,M,Gemini 配置,0.198734,1,cli
+django__django-14053,A0,原版,0.172437,1,cli
+django__django-14053,A2,RTK,0.126068,1,cli
+django__django-14053,Z,只调输出上限,0.117149,1,cli
+django__django-14053,C,Claude 配置,0.064901,1,cli
+django__django-14053,G,GPT 配置,0.102589,1,cli
+django__django-14053,M,Gemini 配置,0.085843,1,cli
+sympy__sympy-24213,A0,原版,0.096895,1,cli
+sympy__sympy-24213,A2,RTK,0.113314,1,cli
+sympy__sympy-24213,Z,只调输出上限,0.090521,1,cli
+sympy__sympy-24213,C,Claude 配置,0.041047,1,cli
+sympy__sympy-24213,G,GPT 配置,0.072954,1,cli
+sympy__sympy-24213,M,Gemini 配置,0.070986,1,cli
+pydata__xarray-4094,A0,原版,0.115871,1,cli
+pydata__xarray-4094,A2,RTK,0.129726,1,cli
+pydata__xarray-4094,Z,只调输出上限,0.115704,1,cli
+pydata__xarray-4094,C,Claude 配置,0.05058,1,cli
+pydata__xarray-4094,G,GPT 配置,0.093586,1,cli
+pydata__xarray-4094,M,Gemini 配置,0.070812,1,cli
+sympy__sympy-22456,A0,原版,0.158853,1,cli
+sympy__sympy-22456,A2,RTK,0.183585,1,cli
+sympy__sympy-22456,Z,只调输出上限,0.194686,1,cli
+sympy__sympy-22456,C,Claude 配置,0.08754,1,cli
+sympy__sympy-22456,G,GPT 配置,0.180246,1,cli
+sympy__sympy-22456,M,Gemini 配置,0.143681,1,cli
+sympy__sympy-12489,A0,原版,0.205028,1,cli
+sympy__sympy-12489,A2,RTK,0.213494,1,cli
+sympy__sympy-12489,Z,只调输出上限,0.176568,1,cli
+sympy__sympy-12489,C,Claude 配置,0.112666,1,cli
+sympy__sympy-12489,G,GPT 配置,0.138946,1,cli
+sympy__sympy-12489,M,Gemini 配置,0.123818,1,cli
+sphinx-doc__sphinx-10673,A0,原版,0.252588,0,cli
+sphinx-doc__sphinx-10673,A2,RTK,0.229225,1,cli
+sphinx-doc__sphinx-10673,Z,只调输出上限,0.220787,1,cli
+sphinx-doc__sphinx-10673,C,Claude 配置,0.18691,1,cli
+sphinx-doc__sphinx-10673,G,GPT 配置,0.161941,1,cli
+sphinx-doc__sphinx-10673,M,Gemini 配置,0.117024,1,cli
+sympy__sympy-14711,A0,原版,0.096018,1,cli
+sympy__sympy-14711,A2,RTK,0.112799,1,cli
+sympy__sympy-14711,Z,只调输出上限,0.069001,1,cli
+sympy__sympy-14711,C,Claude 配置,0.034901,1,cli
+sympy__sympy-14711,G,GPT 配置,0.069098,1,cli
+sympy__sympy-14711,M,Gemini 配置,0.059313,1,cli
+django__django-16612,A0,原版,0.061905,1,cli
+django__django-16612,A2,RTK,0.068528,1,cli
+django__django-16612,Z,只调输出上限,0.071519,1,cli
+django__django-16612,C,Claude 配置,0.032015,1,cli
+django__django-16612,G,GPT 配置,0.080028,1,cli
+django__django-16612,M,Gemini 配置,0.056585,1,cli
+sphinx-doc__sphinx-11510,A0,原版,0.205942,1,cli
+sphinx-doc__sphinx-11510,A2,RTK,0.157757,0,cli
+sphinx-doc__sphinx-11510,Z,只调输出上限,0.188621,0,cli
+sphinx-doc__sphinx-11510,C,Claude 配置,0.063255,1,cli
+sphinx-doc__sphinx-11510,G,GPT 配置,0.13204,0,cli
+sphinx-doc__sphinx-11510,M,Gemini 配置,0.105618,1,cli
+django__django-13658,A0,原版,0.122685,1,cli
+django__django-13658,A2,RTK,0.103176,1,cli
+django__django-13658,Z,只调输出上限,0.082238,1,cli
+django__django-13658,C,Claude 配置,0.022908,1,cli
+django__django-13658,G,GPT 配置,0.069042,1,cli
+django__django-13658,M,Gemini 配置,0.056949,1,cli
+scikit-learn__scikit-learn-14710,A0,原版,0.129886,1,cli
+scikit-learn__scikit-learn-14710,A2,RTK,0.178164,1,cli
+scikit-learn__scikit-learn-14710,Z,只调输出上限,0.178212,1,cli
+scikit-learn__scikit-learn-14710,C,Claude 配置,0.050308,1,cli
+scikit-learn__scikit-learn-14710,G,GPT 配置,0.11967,1,cli
+scikit-learn__scikit-learn-14710,M,Gemini 配置,0.180346,1,cli
+sympy__sympy-20801,A0,原版,0.076942,1,cli
+sympy__sympy-20801,A2,RTK,0.098532,1,cli
+sympy__sympy-20801,Z,只调输出上限,0.098883,1,cli
+sympy__sympy-20801,C,Claude 配置,0.068059,1,cli
+sympy__sympy-20801,G,GPT 配置,0.072782,1,cli
+sympy__sympy-20801,M,Gemini 配置,0.072204,1,cli
+django__django-15525,A0,原版,0.127848,1,cli
+django__django-15525,A2,RTK,0.136997,1,cli
+django__django-15525,Z,只调输出上限,0.108384,1,cli
+django__django-15525,C,Claude 配置,0.04786,1,cli
+django__django-15525,G,GPT 配置,0.081606,1,cli
+django__django-15525,M,Gemini 配置,0.068955,1,cli
+django__django-13406,A0,原版,0.14136,1,cli
+django__django-13406,A2,RTK,0.144171,1,cli
+django__django-13406,Z,只调输出上限,0.15494,1,cli
+django__django-13406,C,Claude 配置,0.062842,1,cli
+django__django-13406,G,GPT 配置,0.093171,1,cli
+django__django-13406,M,Gemini 配置,0.098666,1,cli
+django__django-15375,A0,原版,0.115598,1,cli
+django__django-15375,A2,RTK,0.08721,1,cli
+django__django-15375,Z,只调输出上限,0.091396,1,cli
+django__django-15375,C,Claude 配置,0.037464,1,cli
+django__django-15375,G,GPT 配置,0.080478,1,cli
+django__django-15375,M,Gemini 配置,0.073273,1,cli
+astropy__astropy-13033,A0,原版,0.084637,1,cli
+astropy__astropy-13033,A2,RTK,0.098743,1,cli
+astropy__astropy-13033,Z,只调输出上限,0.107302,1,cli
+astropy__astropy-13033,C,Claude 配置,0.042274,1,cli
+astropy__astropy-13033,G,GPT 配置,0.077499,1,cli
+astropy__astropy-13033,M,Gemini 配置,0.073563,1,cli
+scikit-learn__scikit-learn-10297,A0,原版,0.144367,1,cli
+scikit-learn__scikit-learn-10297,A2,RTK,0.099202,1,cli
+scikit-learn__scikit-learn-10297,Z,只调输出上限,0.119234,1,cli
+scikit-learn__scikit-learn-10297,C,Claude 配置,0.044303,1,cli
+scikit-learn__scikit-learn-10297,G,GPT 配置,0.081343,1,cli
+scikit-learn__scikit-learn-10297,M,Gemini 配置,0.076185,1,cli
+django__django-13158,A0,原版,0.091769,1,cli
+django__django-13158,A2,RTK,0.108761,1,cli
+django__django-13158,Z,只调输出上限,0.103442,1,cli
+django__django-13158,C,Claude 配置,0.049414,1,cli
+django__django-13158,G,GPT 配置,0.091468,1,cli
+django__django-13158,M,Gemini 配置,0.080434,1,cli
+django__django-11400,A0,原版,0.106584,1,cli
+django__django-11400,A2,RTK,0.11939,1,cli
+django__django-11400,Z,只调输出上限,0.09729,1,cli
+django__django-11400,C,Claude 配置,0.066237,1,cli
+django__django-11400,G,GPT 配置,0.095032,1,cli
+django__django-11400,M,Gemini 配置,0.082293,1,cli
+matplotlib__matplotlib-25479,A0,原版,0.188033,1,cli
+matplotlib__matplotlib-25479,A2,RTK,0.203029,1,cli
+matplotlib__matplotlib-25479,Z,只调输出上限,0.216153,0,cli
+matplotlib__matplotlib-25479,C,Claude 配置,0.104014,0,cli
+matplotlib__matplotlib-25479,G,GPT 配置,0.141508,1,cli
+matplotlib__matplotlib-25479,M,Gemini 配置,0.134104,0,cli
+sympy__sympy-23534,A0,原版,0.087195,1,cli
+sympy__sympy-23534,A2,RTK,0.085085,1,cli
+sympy__sympy-23534,Z,只调输出上限,0.065763,1,cli
+sympy__sympy-23534,C,Claude 配置,0.024277,1,cli
+sympy__sympy-23534,G,GPT 配置,0.062401,1,cli
+sympy__sympy-23534,M,Gemini 配置,0.05754,1,cli
+django__django-14792,A0,原版,0.211431,0,cli
+django__django-14792,A2,RTK,0.215274,0,cli
+django__django-14792,Z,只调输出上限,0.230426,0,cli
+django__django-14792,C,Claude 配置,0.117681,0,cli
+django__django-14792,G,GPT 配置,0.129175,0,cli
+django__django-14792,M,Gemini 配置,0.141196,0,cli
+django__django-13590,A0,原版,0.06894,1,cli
+django__django-13590,A2,RTK,0.120295,1,cli
+django__django-13590,Z,只调输出上限,0.106596,1,cli
+django__django-13590,C,Claude 配置,0.02678,1,cli
+django__django-13590,G,GPT 配置,0.063519,1,cli
+django__django-13590,M,Gemini 配置,0.05575,1,cli
+sympy__sympy-13031,A0,原版,0.150807,1,cli
+sympy__sympy-13031,A2,RTK,0.14251,1,cli
+sympy__sympy-13031,Z,只调输出上限,0.13561,1,cli
+sympy__sympy-13031,C,Claude 配置,0.062539,1,cli
+sympy__sympy-13031,G,GPT 配置,0.111679,1,cli
+sympy__sympy-13031,M,Gemini 配置,0.128662,1,cli
+sympy__sympy-24066,A0,原版,0.09992,1,cli
+sympy__sympy-24066,A2,RTK,0.114605,1,cli
+sympy__sympy-24066,Z,只调输出上限,0.118056,1,cli
+sympy__sympy-24066,C,Claude 配置,0.037997,1,cli
+sympy__sympy-24066,G,GPT 配置,0.086194,1,cli
+sympy__sympy-24066,M,Gemini 配置,0.070158,1,cli
+pydata__xarray-3993,A0,原版,0.092048,1,cli
+pydata__xarray-3993,A2,RTK,0.120916,1,cli
+pydata__xarray-3993,Z,只调输出上限,0.112834,1,cli
+pydata__xarray-3993,C,Claude 配置,0.045288,1,cli
+pydata__xarray-3993,G,GPT 配置,0.088538,1,cli
+pydata__xarray-3993,M,Gemini 配置,0.080656,1,cli

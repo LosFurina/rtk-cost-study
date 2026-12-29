@@ -1,0 +1,631 @@
+task,arm,arm_name,cost_usd,resolved,cost_source
+django__django-11265,A0,原版,0.247015,1,cli
+django__django-11265,A2,RTK,0.2793,1,cli
+django__django-11265,C,Claude 配置,0.19752,1,cli
+django__django-11265,G,GPT 配置,0.175888,1,cli
+django__django-11265,M,Gemini 配置,0.168948,1,cli
+django__django-11265,CT,冠军配置只关工具,0.202024,1,cli
+django__django-11265,CM,冠军配置只留 CLAUDE.md,0.172135,1,cli
+django__django-11265,H0,原版＋Haiku,0.007971,0,cli
+django__django-11265,HC,冠军配置＋Haiku,0.00378,0,cli
+django__django-11299,A0,原版,0.127389,1,cli
+django__django-11299,A2,RTK,0.095116,1,cli
+django__django-11299,C,Claude 配置,0.047616,1,cli
+django__django-11299,G,GPT 配置,0.112305,1,cli
+django__django-11299,M,Gemini 配置,0.079915,1,cli
+django__django-11299,CT,冠军配置只关工具,0.099059,1,cli
+django__django-11299,CM,冠军配置只留 CLAUDE.md,0.082735,1,cli
+django__django-11299,H0,原版＋Haiku,0.005429,1,cli
+django__django-11299,HC,冠军配置＋Haiku,0.002877,1,cli
+matplotlib__matplotlib-25311,A0,原版,0.218589,1,cli
+matplotlib__matplotlib-25311,A2,RTK,0.186196,1,cli
+matplotlib__matplotlib-25311,C,Claude 配置,0.066356,1,cli
+matplotlib__matplotlib-25311,G,GPT 配置,0.085199,1,cli
+matplotlib__matplotlib-25311,M,Gemini 配置,0.081499,1,cli
+matplotlib__matplotlib-25311,CT,冠军配置只关工具,0.141672,1,cli
+matplotlib__matplotlib-25311,CM,冠军配置只留 CLAUDE.md,0.131125,1,cli
+matplotlib__matplotlib-25311,H0,原版＋Haiku,0.011948,1,cli
+matplotlib__matplotlib-25311,HC,冠军配置＋Haiku,0.012654,0,cli
+sympy__sympy-21379,A0,原版,0.116565,1,cli
+sympy__sympy-21379,A2,RTK,0.119897,1,cli
+sympy__sympy-21379,C,Claude 配置,0.036954,1,cli
+sympy__sympy-21379,G,GPT 配置,0.06354,1,cli
+sympy__sympy-21379,M,Gemini 配置,0.068187,1,cli
+sympy__sympy-21379,CT,冠军配置只关工具,0.08111,1,cli
+sympy__sympy-21379,CM,冠军配置只留 CLAUDE.md,0.06788,1,cli
+sympy__sympy-21379,H0,原版＋Haiku,0.010234,1,cli
+sympy__sympy-21379,HC,冠军配置＋Haiku,0.004624,1,cli
+sphinx-doc__sphinx-8595,A0,原版,0.107012,0,cli
+sphinx-doc__sphinx-8595,A2,RTK,0.120954,1,cli
+sphinx-doc__sphinx-8595,C,Claude 配置,0.042255,1,cli
+sphinx-doc__sphinx-8595,G,GPT 配置,0.075179,1,cli
+sphinx-doc__sphinx-8595,M,Gemini 配置,0.075134,1,cli
+sphinx-doc__sphinx-8595,CT,冠军配置只关工具,0.069275,0,cli
+sphinx-doc__sphinx-8595,CM,冠军配置只留 CLAUDE.md,0.088552,1,cli
+sphinx-doc__sphinx-8595,H0,原版＋Haiku,0.004371,1,cli
+sphinx-doc__sphinx-8595,HC,冠军配置＋Haiku,0.003223,1,cli
+sympy__sympy-16597,A0,原版,0.20293,0,floor_rebuilt
+sympy__sympy-16597,A2,RTK,0.16038,0,floor_rebuilt
+sympy__sympy-16597,C,Claude 配置,0.088143,1,cli
+sympy__sympy-16597,G,GPT 配置,0.141812,1,cli
+sympy__sympy-16597,M,Gemini 配置,0.071414,0,floor_rebuilt
+sympy__sympy-16597,CT,冠军配置只关工具,0.11887,0,floor_rebuilt
+sympy__sympy-16597,CM,冠军配置只留 CLAUDE.md,0.125292,1,cli
+sympy__sympy-16597,H0,原版＋Haiku,0.010875,0,cli
+sympy__sympy-16597,HC,冠军配置＋Haiku,0.005525,0,cli
+sphinx-doc__sphinx-7590,A0,原版,0.177457,1,cli
+sphinx-doc__sphinx-7590,A2,RTK,0.195824,1,cli
+sphinx-doc__sphinx-7590,C,Claude 配置,0.085935,1,cli
+sphinx-doc__sphinx-7590,G,GPT 配置,0.131652,1,cli
+sphinx-doc__sphinx-7590,M,Gemini 配置,0.129019,1,cli
+sphinx-doc__sphinx-7590,CT,冠军配置只关工具,0.112306,1,cli
+sphinx-doc__sphinx-7590,CM,冠军配置只留 CLAUDE.md,0.119762,1,cli
+sphinx-doc__sphinx-7590,H0,原版＋Haiku,0.023645,0,cli
+sphinx-doc__sphinx-7590,HC,冠军配置＋Haiku,0.009218,0,cli
+scikit-learn__scikit-learn-13124,A0,原版,0.137609,1,cli
+scikit-learn__scikit-learn-13124,A2,RTK,0.142878,1,cli
+scikit-learn__scikit-learn-13124,C,Claude 配置,0.051492,1,cli
+scikit-learn__scikit-learn-13124,G,GPT 配置,0.075566,1,cli
+scikit-learn__scikit-learn-13124,M,Gemini 配置,0.084063,1,cli
+scikit-learn__scikit-learn-13124,CT,冠军配置只关工具,0.08347,1,cli
+scikit-learn__scikit-learn-13124,CM,冠军配置只留 CLAUDE.md,0.085537,1,cli
+scikit-learn__scikit-learn-13124,H0,原版＋Haiku,0.00524,1,cli
+scikit-learn__scikit-learn-13124,HC,冠军配置＋Haiku,0.002588,1,cli
+django__django-13033,A0,原版,0.099539,1,cli
+django__django-13033,A2,RTK,0.107938,1,cli
+django__django-13033,C,Claude 配置,0.036749,1,cli
+django__django-13033,G,GPT 配置,0.077929,1,cli
+django__django-13033,M,Gemini 配置,0.068195,1,cli
+django__django-13033,CT,冠军配置只关工具,0.064029,1,cli
+django__django-13033,CM,冠军配置只留 CLAUDE.md,0.070971,1,cli
+django__django-13033,H0,原版＋Haiku,0.005356,1,cli
+django__django-13033,HC,冠军配置＋Haiku,0.003063,1,cli
+psf__requests-5414,A0,原版,0.120007,1,cli
+psf__requests-5414,A2,RTK,0.0959,1,cli
+psf__requests-5414,C,Claude 配置,0.054771,0,cli
+psf__requests-5414,G,GPT 配置,0.072709,1,cli
+psf__requests-5414,M,Gemini 配置,0.061885,1,cli
+psf__requests-5414,CT,冠军配置只关工具,0.06056,1,cli
+psf__requests-5414,CM,冠军配置只留 CLAUDE.md,0.087321,1,cli
+psf__requests-5414,H0,原版＋Haiku,0.006037,1,cli
+psf__requests-5414,HC,冠军配置＋Haiku,0.003691,1,cli
+django__django-11451,A0,原版,0.080273,1,cli
+django__django-11451,A2,RTK,0.076911,1,cli
+django__django-11451,C,Claude 配置,0.02512,1,cli
+django__django-11451,G,GPT 配置,0.059912,1,cli
+django__django-11451,M,Gemini 配置,0.057393,1,cli
+django__django-11451,CT,冠军配置只关工具,0.035083,1,cli
+django__django-11451,CM,冠军配置只留 CLAUDE.md,0.057631,1,cli
+django__django-11451,H0,原版＋Haiku,0.003999,1,cli
+django__django-11451,HC,冠军配置＋Haiku,0.001434,1,cli
+sphinx-doc__sphinx-8475,A0,原版,0.104717,1,cli
+sphinx-doc__sphinx-8475,A2,RTK,0.113627,1,cli
+sphinx-doc__sphinx-8475,C,Claude 配置,0.060697,1,cli
+sphinx-doc__sphinx-8475,G,GPT 配置,0.078866,1,cli
+sphinx-doc__sphinx-8475,M,Gemini 配置,0.071685,1,cli
+sphinx-doc__sphinx-8475,CT,冠军配置只关工具,0.098812,1,cli
+sphinx-doc__sphinx-8475,CM,冠军配置只留 CLAUDE.md,0.070169,1,cli
+sphinx-doc__sphinx-8475,H0,原版＋Haiku,0.006639,1,cli
+sphinx-doc__sphinx-8475,HC,冠军配置＋Haiku,0.001727,1,cli
+django__django-13807,A0,原版,0.117124,1,cli
+django__django-13807,A2,RTK,0.105841,1,cli
+django__django-13807,C,Claude 配置,0.04547,1,cli
+django__django-13807,G,GPT 配置,0.094998,1,cli
+django__django-13807,M,Gemini 配置,0.079807,1,cli
+django__django-13807,CT,冠军配置只关工具,0.105991,1,cli
+django__django-13807,CM,冠军配置只留 CLAUDE.md,0.091178,1,cli
+django__django-13807,H0,原版＋Haiku,0.006116,0,cli
+django__django-13807,HC,冠军配置＋Haiku,0.002747,1,cli
+django__django-14311,A0,原版,0.097642,1,cli
+django__django-14311,A2,RTK,0.092625,1,cli
+django__django-14311,C,Claude 配置,0.033126,1,cli
+django__django-14311,G,GPT 配置,0.054438,1,cli
+django__django-14311,M,Gemini 配置,0.065384,1,cli
+django__django-14311,CT,冠军配置只关工具,0.053813,1,cli
+django__django-14311,CM,冠军配置只留 CLAUDE.md,0.063716,1,cli
+django__django-14311,H0,原版＋Haiku,0.007203,1,cli
+django__django-14311,HC,冠军配置＋Haiku,0.002077,1,cli
+django__django-16595,A0,原版,0.100585,1,cli
+django__django-16595,A2,RTK,0.108638,1,cli
+django__django-16595,C,Claude 配置,0.039334,1,cli
+django__django-16595,G,GPT 配置,0.072195,1,cli
+django__django-16595,M,Gemini 配置,0.068906,1,cli
+django__django-16595,CT,冠军配置只关工具,0.072862,1,cli
+django__django-16595,CM,冠军配置只留 CLAUDE.md,0.070008,1,cli
+django__django-16595,H0,原版＋Haiku,0.00403,1,cli
+django__django-16595,HC,冠军配置＋Haiku,0.001614,1,cli
+django__django-14351,A0,原版,0.295723,1,cli
+django__django-14351,A2,RTK,0.279712,1,cli
+django__django-14351,C,Claude 配置,0.151232,1,cli
+django__django-14351,G,GPT 配置,0.155501,1,cli
+django__django-14351,M,Gemini 配置,0.189984,1,cli
+django__django-14351,CT,冠军配置只关工具,0.233666,1,cli
+django__django-14351,CM,冠军配置只留 CLAUDE.md,0.156916,1,cli
+django__django-14351,H0,原版＋Haiku,0.019774,1,cli
+django__django-14351,HC,冠军配置＋Haiku,0.014196,1,cli
+django__django-16032,A0,原版,0.240659,1,cli
+django__django-16032,A2,RTK,0.212053,1,cli
+django__django-16032,C,Claude 配置,0.059646,1,cli
+django__django-16032,G,GPT 配置,0.123187,1,cli
+django__django-16032,M,Gemini 配置,0.090153,1,cli
+django__django-16032,CT,冠军配置只关工具,0.101154,1,cli
+django__django-16032,CM,冠军配置只留 CLAUDE.md,0.088509,1,cli
+django__django-16032,H0,原版＋Haiku,0.019598,1,cli
+django__django-16032,HC,冠军配置＋Haiku,0.014309,1,cli
+sphinx-doc__sphinx-7462,A0,原版,0.104216,1,cli
+sphinx-doc__sphinx-7462,A2,RTK,0.093707,0,cli
+sphinx-doc__sphinx-7462,C,Claude 配置,0.044562,1,cli
+sphinx-doc__sphinx-7462,G,GPT 配置,0.096189,1,cli
+sphinx-doc__sphinx-7462,M,Gemini 配置,0.067709,1,cli
+sphinx-doc__sphinx-7462,CT,冠军配置只关工具,0.085122,1,cli
+sphinx-doc__sphinx-7462,CM,冠军配置只留 CLAUDE.md,0.07691,1,cli
+sphinx-doc__sphinx-7462,H0,原版＋Haiku,0.004496,0,cli
+sphinx-doc__sphinx-7462,HC,冠军配置＋Haiku,0.002662,0,cli
+django__django-13837,A0,原版,0.132928,0,cli
+django__django-13837,A2,RTK,0.109034,1,cli
+django__django-13837,C,Claude 配置,0.044047,0,cli
+django__django-13837,G,GPT 配置,0.085251,1,cli
+django__django-13837,M,Gemini 配置,0.104609,0,cli
+django__django-13837,CT,冠军配置只关工具,0.07722,1,cli
+django__django-13837,CM,冠军配置只留 CLAUDE.md,0.084803,0,cli
+django__django-13837,H0,原版＋Haiku,0.009329,0,cli
+django__django-13837,HC,冠军配置＋Haiku,0.004788,0,cli
+pydata__xarray-3151,A0,原版,0.124082,1,cli
+pydata__xarray-3151,A2,RTK,0.126089,1,cli
+pydata__xarray-3151,C,Claude 配置,0.036692,1,cli
+pydata__xarray-3151,G,GPT 配置,0.077716,1,cli
+pydata__xarray-3151,M,Gemini 配置,0.073444,1,cli
+pydata__xarray-3151,CT,冠军配置只关工具,0.093527,1,cli
+pydata__xarray-3151,CM,冠军配置只留 CLAUDE.md,0.074374,1,cli
+pydata__xarray-3151,H0,原版＋Haiku,0.006718,1,cli
+pydata__xarray-3151,HC,冠军配置＋Haiku,0.001969,1,cli
+django__django-12741,A0,原版,0.095104,1,cli
+django__django-12741,A2,RTK,0.09453,1,cli
+django__django-12741,C,Claude 配置,0.027961,1,cli
+django__django-12741,G,GPT 配置,0.066284,1,cli
+django__django-12741,M,Gemini 配置,0.053705,1,cli
+django__django-12741,CT,冠军配置只关工具,0.059801,1,cli
+django__django-12741,CM,冠军配置只留 CLAUDE.md,0.068592,1,cli
+django__django-12741,H0,原版＋Haiku,0.00401,1,cli
+django__django-12741,HC,冠军配置＋Haiku,0.002109,1,cli
+django__django-15382,A0,原版,0.110717,1,cli
+django__django-15382,A2,RTK,0.117194,1,cli
+django__django-15382,C,Claude 配置,0.06026,1,cli
+django__django-15382,G,GPT 配置,0.1005,1,cli
+django__django-15382,M,Gemini 配置,0.091587,1,cli
+django__django-15382,CT,冠军配置只关工具,0.110407,1,cli
+django__django-15382,CM,冠军配置只留 CLAUDE.md,0.093109,1,cli
+django__django-15382,H0,原版＋Haiku,0.006463,1,cli
+django__django-15382,HC,冠军配置＋Haiku,0.003143,1,cli
+django__django-13513,A0,原版,0.09337,0,cli
+django__django-13513,A2,RTK,0.089043,0,cli
+django__django-13513,C,Claude 配置,0.064612,0,cli
+django__django-13513,G,GPT 配置,0.093248,0,cli
+django__django-13513,M,Gemini 配置,0.077886,0,cli
+django__django-13513,CT,冠军配置只关工具,0.06342,0,cli
+django__django-13513,CM,冠军配置只留 CLAUDE.md,0.084722,0,cli
+django__django-13513,H0,原版＋Haiku,0.004977,0,cli
+django__django-13513,HC,冠军配置＋Haiku,0.002542,0,cli
+pylint-dev__pylint-6386,A0,原版,0.12873,1,cli
+pylint-dev__pylint-6386,A2,RTK,0.17129,1,cli
+pylint-dev__pylint-6386,C,Claude 配置,0.06335,1,cli
+pylint-dev__pylint-6386,G,GPT 配置,0.095388,1,cli
+pylint-dev__pylint-6386,M,Gemini 配置,0.107644,1,cli
+pylint-dev__pylint-6386,CT,冠军配置只关工具,0.097286,1,cli
+pylint-dev__pylint-6386,CM,冠军配置只留 CLAUDE.md,0.10492,1,cli
+pylint-dev__pylint-6386,H0,原版＋Haiku,0.008206,1,cli
+pylint-dev__pylint-6386,HC,冠军配置＋Haiku,0.003879,0,cli
+sympy__sympy-15976,A0,原版,0.201622,1,cli
+sympy__sympy-15976,A2,RTK,0.168708,1,cli
+sympy__sympy-15976,C,Claude 配置,0.070291,1,cli
+sympy__sympy-15976,G,GPT 配置,0.13851,1,cli
+sympy__sympy-15976,M,Gemini 配置,0.119967,1,cli
+sympy__sympy-15976,CT,冠军配置只关工具,0.134607,1,cli
+sympy__sympy-15976,CM,冠军配置只留 CLAUDE.md,0.123837,1,cli
+sympy__sympy-15976,H0,原版＋Haiku,0.010169,1,cli
+sympy__sympy-15976,HC,冠军配置＋Haiku,0.005607,1,cli
+scikit-learn__scikit-learn-14087,A0,原版,0.161611,1,cli
+scikit-learn__scikit-learn-14087,A2,RTK,0.158113,1,cli
+scikit-learn__scikit-learn-14087,C,Claude 配置,0.057062,1,cli
+scikit-learn__scikit-learn-14087,G,GPT 配置,0.091619,1,cli
+scikit-learn__scikit-learn-14087,M,Gemini 配置,0.071997,1,cli
+scikit-learn__scikit-learn-14087,CT,冠军配置只关工具,0.088856,1,cli
+scikit-learn__scikit-learn-14087,CM,冠军配置只留 CLAUDE.md,0.09585,1,cli
+scikit-learn__scikit-learn-14087,H0,原版＋Haiku,0.011971,1,cli
+scikit-learn__scikit-learn-14087,HC,冠军配置＋Haiku,0.004315,1,cli
+pytest-dev__pytest-10356,A0,原版,0.105438,0,cli
+pytest-dev__pytest-10356,A2,RTK,0.113337,0,cli
+pytest-dev__pytest-10356,C,Claude 配置,0.052088,0,cli
+pytest-dev__pytest-10356,G,GPT 配置,0.091545,0,cli
+pytest-dev__pytest-10356,M,Gemini 配置,0.087262,0,cli
+pytest-dev__pytest-10356,CT,冠军配置只关工具,0.104323,0,cli
+pytest-dev__pytest-10356,CM,冠军配置只留 CLAUDE.md,0.080067,0,cli
+pytest-dev__pytest-10356,H0,原版＋Haiku,0.012546,0,cli
+pytest-dev__pytest-10356,HC,冠军配置＋Haiku,0.003837,0,cli
+sphinx-doc__sphinx-8621,A0,原版,0.121349,1,cli
+sphinx-doc__sphinx-8621,A2,RTK,0.138889,1,cli
+sphinx-doc__sphinx-8621,C,Claude 配置,0.058911,1,cli
+sphinx-doc__sphinx-8621,G,GPT 配置,0.11062,1,cli
+sphinx-doc__sphinx-8621,M,Gemini 配置,0.116928,1,cli
+sphinx-doc__sphinx-8621,CT,冠军配置只关工具,0.096229,1,cli
+sphinx-doc__sphinx-8621,CM,冠军配置只留 CLAUDE.md,0.112996,1,cli
+sphinx-doc__sphinx-8621,H0,原版＋Haiku,0.006199,1,cli
+sphinx-doc__sphinx-8621,HC,冠军配置＋Haiku,0.003847,1,cli
+django__django-13417,A0,原版,0.089705,1,cli
+django__django-13417,A2,RTK,0.092485,1,cli
+django__django-13417,C,Claude 配置,0.03453,1,cli
+django__django-13417,G,GPT 配置,0.09587,1,cli
+django__django-13417,M,Gemini 配置,0.066498,1,cli
+django__django-13417,CT,冠军配置只关工具,0.041711,1,cli
+django__django-13417,CM,冠军配置只留 CLAUDE.md,0.07812,1,cli
+django__django-13417,H0,原版＋Haiku,0.004146,1,cli
+django__django-13417,HC,冠军配置＋Haiku,0.002955,1,cli
+django__django-13569,A0,原版,0.089621,1,cli
+django__django-13569,A2,RTK,0.130717,1,cli
+django__django-13569,C,Claude 配置,0.041175,1,cli
+django__django-13569,G,GPT 配置,0.08476,1,cli
+django__django-13569,M,Gemini 配置,0.072943,1,cli
+django__django-13569,CT,冠军配置只关工具,0.070898,1,cli
+django__django-13569,CM,冠军配置只留 CLAUDE.md,0.07322,1,cli
+django__django-13569,H0,原版＋Haiku,0.011579,1,cli
+django__django-13569,HC,冠军配置＋Haiku,0.003716,1,cli
+django__django-11119,A0,原版,0.071598,1,cli
+django__django-11119,A2,RTK,0.086128,1,cli
+django__django-11119,C,Claude 配置,0.020262,1,cli
+django__django-11119,G,GPT 配置,0.054808,1,cli
+django__django-11119,M,Gemini 配置,0.050781,1,cli
+django__django-11119,CT,冠军配置只关工具,0.034533,1,cli
+django__django-11119,CM,冠军配置只留 CLAUDE.md,0.051399,1,cli
+django__django-11119,H0,原版＋Haiku,0.00508,1,cli
+django__django-11119,HC,冠军配置＋Haiku,0.002752,1,cli
+django__django-14915,A0,原版,0.082664,1,cli
+django__django-14915,A2,RTK,0.080499,1,cli
+django__django-14915,C,Claude 配置,0.022395,1,cli
+django__django-14915,G,GPT 配置,0.058056,1,cli
+django__django-14915,M,Gemini 配置,0.055994,1,cli
+django__django-14915,CT,冠军配置只关工具,0.033659,1,cli
+django__django-14915,CM,冠军配置只留 CLAUDE.md,0.06457,1,cli
+django__django-14915,H0,原版＋Haiku,0.00422,1,cli
+django__django-14915,HC,冠军配置＋Haiku,0.001862,1,cli
+django__django-13028,A0,原版,0.083075,1,cli
+django__django-13028,A2,RTK,0.087465,1,cli
+django__django-13028,C,Claude 配置,0.027512,1,cli
+django__django-13028,G,GPT 配置,0.068714,1,cli
+django__django-13028,M,Gemini 配置,0.064237,1,cli
+django__django-13028,CT,冠军配置只关工具,0.057638,1,cli
+django__django-13028,CM,冠军配置只留 CLAUDE.md,0.062134,1,cli
+django__django-13028,H0,原版＋Haiku,0.004343,1,cli
+django__django-13028,HC,冠军配置＋Haiku,0.002113,1,cli
+matplotlib__matplotlib-24149,A0,原版,0.138476,1,cli
+matplotlib__matplotlib-24149,A2,RTK,0.108423,1,cli
+matplotlib__matplotlib-24149,C,Claude 配置,0.06699,1,cli
+matplotlib__matplotlib-24149,G,GPT 配置,0.121267,1,cli
+matplotlib__matplotlib-24149,M,Gemini 配置,0.096403,1,cli
+matplotlib__matplotlib-24149,CT,冠军配置只关工具,0.091263,1,cli
+matplotlib__matplotlib-24149,CM,冠军配置只留 CLAUDE.md,0.096476,1,cli
+matplotlib__matplotlib-24149,H0,原版＋Haiku,0.005719,1,cli
+matplotlib__matplotlib-24149,HC,冠军配置＋Haiku,0.00315,1,cli
+django__django-14855,A0,原版,0.114662,1,cli
+django__django-14855,A2,RTK,0.108697,1,cli
+django__django-14855,C,Claude 配置,0.033687,1,cli
+django__django-14855,G,GPT 配置,0.081165,1,cli
+django__django-14855,M,Gemini 配置,0.081288,1,cli
+django__django-14855,CT,冠军配置只关工具,0.068991,1,cli
+django__django-14855,CM,冠军配置只留 CLAUDE.md,0.074688,1,cli
+django__django-14855,H0,原版＋Haiku,0.004314,1,cli
+django__django-14855,HC,冠军配置＋Haiku,0.001723,1,cli
+scikit-learn__scikit-learn-14983,A0,原版,0.078981,1,cli
+scikit-learn__scikit-learn-14983,A2,RTK,0.083877,1,cli
+scikit-learn__scikit-learn-14983,C,Claude 配置,0.040503,1,cli
+scikit-learn__scikit-learn-14983,G,GPT 配置,0.070544,1,cli
+scikit-learn__scikit-learn-14983,M,Gemini 配置,0.060192,1,cli
+scikit-learn__scikit-learn-14983,CT,冠军配置只关工具,0.047146,1,cli
+scikit-learn__scikit-learn-14983,CM,冠军配置只留 CLAUDE.md,0.07096,1,cli
+scikit-learn__scikit-learn-14983,H0,原版＋Haiku,0.006182,1,cli
+scikit-learn__scikit-learn-14983,HC,冠军配置＋Haiku,0.002957,0,cli
+sympy__sympy-19783,A0,原版,0.134161,1,cli
+sympy__sympy-19783,A2,RTK,0.112179,1,cli
+sympy__sympy-19783,C,Claude 配置,0.070006,1,cli
+sympy__sympy-19783,G,GPT 配置,0.084838,1,cli
+sympy__sympy-19783,M,Gemini 配置,0.090986,1,cli
+sympy__sympy-19783,CT,冠军配置只关工具,0.098046,1,cli
+sympy__sympy-19783,CM,冠军配置只留 CLAUDE.md,0.08891,1,cli
+sympy__sympy-19783,H0,原版＋Haiku,0.007296,0,cli
+sympy__sympy-19783,HC,冠军配置＋Haiku,0.005063,1,cli
+sympy__sympy-18763,A0,原版,0.085355,0,cli
+sympy__sympy-18763,A2,RTK,0.085842,0,cli
+sympy__sympy-18763,C,Claude 配置,0.036062,0,cli
+sympy__sympy-18763,G,GPT 配置,0.073482,0,cli
+sympy__sympy-18763,M,Gemini 配置,0.069617,0,cli
+sympy__sympy-18763,CT,冠军配置只关工具,0.053453,0,cli
+sympy__sympy-18763,CM,冠军配置只留 CLAUDE.md,0.069302,0,cli
+sympy__sympy-18763,H0,原版＋Haiku,0.007621,0,cli
+sympy__sympy-18763,HC,冠军配置＋Haiku,0.002314,0,cli
+pylint-dev__pylint-7277,A0,原版,0.120819,1,cli
+pylint-dev__pylint-7277,A2,RTK,0.127855,1,cli
+pylint-dev__pylint-7277,C,Claude 配置,0.044223,1,cli
+pylint-dev__pylint-7277,G,GPT 配置,0.077489,1,cli
+pylint-dev__pylint-7277,M,Gemini 配置,0.069298,1,cli
+pylint-dev__pylint-7277,CT,冠军配置只关工具,0.079151,1,cli
+pylint-dev__pylint-7277,CM,冠军配置只留 CLAUDE.md,0.083128,1,cli
+pylint-dev__pylint-7277,H0,原版＋Haiku,0.0034,1,cli
+pylint-dev__pylint-7277,HC,冠军配置＋Haiku,0.002411,1,cli
+astropy__astropy-13579,A0,原版,0.117176,1,cli
+astropy__astropy-13579,A2,RTK,0.122747,1,cli
+astropy__astropy-13579,C,Claude 配置,0.052646,1,cli
+astropy__astropy-13579,G,GPT 配置,0.083395,1,cli
+astropy__astropy-13579,M,Gemini 配置,0.078485,1,cli
+astropy__astropy-13579,CT,冠军配置只关工具,0.09135,1,cli
+astropy__astropy-13579,CM,冠军配置只留 CLAUDE.md,0.089181,1,cli
+astropy__astropy-13579,H0,原版＋Haiku,0.013629,1,cli
+astropy__astropy-13579,HC,冠军配置＋Haiku,0.005229,1,cli
+pydata__xarray-6938,A0,原版,0.106827,0,cli
+pydata__xarray-6938,A2,RTK,0.136103,1,cli
+pydata__xarray-6938,C,Claude 配置,0.033441,1,cli
+pydata__xarray-6938,G,GPT 配置,0.078317,1,cli
+pydata__xarray-6938,M,Gemini 配置,0.065969,0,cli
+pydata__xarray-6938,CT,冠军配置只关工具,0.065056,0,cli
+pydata__xarray-6938,CM,冠军配置只留 CLAUDE.md,0.066831,0,cli
+pydata__xarray-6938,H0,原版＋Haiku,0.006148,0,cli
+pydata__xarray-6938,HC,冠军配置＋Haiku,0.002836,0,cli
+django__django-13315,A0,原版,0.132067,1,cli
+django__django-13315,A2,RTK,0.242627,1,cli
+django__django-13315,C,Claude 配置,0.073018,1,cli
+django__django-13315,G,GPT 配置,0.09626,1,cli
+django__django-13315,M,Gemini 配置,0.100638,1,cli
+django__django-13315,CT,冠军配置只关工具,0.143212,1,cli
+django__django-13315,CM,冠军配置只留 CLAUDE.md,0.145245,1,cli
+django__django-13315,H0,原版＋Haiku,0.009232,1,cli
+django__django-13315,HC,冠军配置＋Haiku,0.005293,1,cli
+matplotlib__matplotlib-24870,A0,原版,0.168188,1,cli
+matplotlib__matplotlib-24870,A2,RTK,0.157346,1,cli
+matplotlib__matplotlib-24870,C,Claude 配置,0.069046,1,cli
+matplotlib__matplotlib-24870,G,GPT 配置,0.104518,1,cli
+matplotlib__matplotlib-24870,M,Gemini 配置,0.097866,1,cli
+matplotlib__matplotlib-24870,CT,冠军配置只关工具,0.111275,1,cli
+matplotlib__matplotlib-24870,CM,冠军配置只留 CLAUDE.md,0.09486,1,cli
+matplotlib__matplotlib-24870,H0,原版＋Haiku,0.010187,0,cli
+matplotlib__matplotlib-24870,HC,冠军配置＋Haiku,0.007643,0,cli
+matplotlib__matplotlib-21568,A0,原版,0.145657,1,cli
+matplotlib__matplotlib-21568,A2,RTK,0.136014,1,cli
+matplotlib__matplotlib-21568,C,Claude 配置,0.090811,1,cli
+matplotlib__matplotlib-21568,G,GPT 配置,0.095472,1,cli
+matplotlib__matplotlib-21568,M,Gemini 配置,0.08835,1,cli
+matplotlib__matplotlib-21568,CT,冠军配置只关工具,0.098319,1,cli
+matplotlib__matplotlib-21568,CM,冠军配置只留 CLAUDE.md,0.102942,1,cli
+matplotlib__matplotlib-21568,H0,原版＋Haiku,0.010346,0,cli
+matplotlib__matplotlib-21568,HC,冠军配置＋Haiku,0.005357,0,cli
+matplotlib__matplotlib-24970,A0,原版,0.102672,1,cli
+matplotlib__matplotlib-24970,A2,RTK,0.105112,1,cli
+matplotlib__matplotlib-24970,C,Claude 配置,0.050284,1,cli
+matplotlib__matplotlib-24970,G,GPT 配置,0.089674,1,cli
+matplotlib__matplotlib-24970,M,Gemini 配置,0.082609,1,cli
+matplotlib__matplotlib-24970,CT,冠军配置只关工具,0.067235,1,cli
+matplotlib__matplotlib-24970,CM,冠军配置只留 CLAUDE.md,0.095214,1,cli
+matplotlib__matplotlib-24970,H0,原版＋Haiku,0.005916,1,cli
+matplotlib__matplotlib-24970,HC,冠军配置＋Haiku,0.002784,1,cli
+django__django-14725,A0,原版,0.239584,1,cli
+django__django-14725,A2,RTK,0.226674,1,cli
+django__django-14725,C,Claude 配置,0.088787,1,cli
+django__django-14725,G,GPT 配置,0.099633,1,cli
+django__django-14725,M,Gemini 配置,0.072718,1,cli
+django__django-14725,CT,冠军配置只关工具,0.169299,1,cli
+django__django-14725,CM,冠军配置只留 CLAUDE.md,0.092992,1,cli
+django__django-14725,H0,原版＋Haiku,0.015523,1,cli
+django__django-14725,HC,冠军配置＋Haiku,0.00637,1,cli
+django__django-12419,A0,原版,0.142661,1,cli
+django__django-12419,A2,RTK,0.225546,1,cli
+django__django-12419,C,Claude 配置,0.052002,1,cli
+django__django-12419,G,GPT 配置,0.064786,1,cli
+django__django-12419,M,Gemini 配置,0.092251,1,cli
+django__django-12419,CT,冠军配置只关工具,0.131674,1,cli
+django__django-12419,CM,冠军配置只留 CLAUDE.md,0.087652,1,cli
+django__django-12419,H0,原版＋Haiku,0.008297,1,cli
+django__django-12419,HC,冠军配置＋Haiku,0.001912,1,cli
+sympy__sympy-19040,A0,原版,0.18031,1,cli
+sympy__sympy-19040,A2,RTK,0.190423,1,cli
+sympy__sympy-19040,C,Claude 配置,0.062746,1,cli
+sympy__sympy-19040,G,GPT 配置,0.153701,1,cli
+sympy__sympy-19040,M,Gemini 配置,0.106813,1,cli
+sympy__sympy-19040,CT,冠军配置只关工具,0.156147,1,cli
+sympy__sympy-19040,CM,冠军配置只留 CLAUDE.md,0.1133,1,cli
+sympy__sympy-19040,H0,原版＋Haiku,0.033226,1,cli
+sympy__sympy-19040,HC,冠军配置＋Haiku,0.022934,0,cli
+django__django-15104,A0,原版,0.085895,1,cli
+django__django-15104,A2,RTK,0.081649,1,cli
+django__django-15104,C,Claude 配置,0.03775,1,cli
+django__django-15104,G,GPT 配置,0.06963,1,cli
+django__django-15104,M,Gemini 配置,0.061,1,cli
+django__django-15104,CT,冠军配置只关工具,0.076805,1,cli
+django__django-15104,CM,冠军配置只留 CLAUDE.md,0.064493,1,cli
+django__django-15104,H0,原版＋Haiku,0.00423,1,cli
+django__django-15104,HC,冠军配置＋Haiku,0.001909,1,cli
+django__django-12858,A0,原版,0.162873,1,cli
+django__django-12858,A2,RTK,0.141622,1,cli
+django__django-12858,C,Claude 配置,0.057968,1,cli
+django__django-12858,G,GPT 配置,0.123242,1,cli
+django__django-12858,M,Gemini 配置,0.07742,1,cli
+django__django-12858,CT,冠军配置只关工具,0.128816,1,cli
+django__django-12858,CM,冠军配置只留 CLAUDE.md,0.115611,1,cli
+django__django-12858,H0,原版＋Haiku,0.004528,1,cli
+django__django-12858,HC,冠军配置＋Haiku,0.003077,1,cli
+django__django-13346,A0,原版,0.377894,1,cli
+django__django-13346,A2,RTK,0.218276,1,cli
+django__django-13346,C,Claude 配置,0.155023,1,cli
+django__django-13346,G,GPT 配置,0.217671,1,cli
+django__django-13346,M,Gemini 配置,0.183402,1,cli
+django__django-13346,CT,冠军配置只关工具,0.182458,1,cli
+django__django-13346,CM,冠军配置只留 CLAUDE.md,0.224078,1,cli
+django__django-13346,H0,原版＋Haiku,0.01317,1,cli
+django__django-13346,HC,冠军配置＋Haiku,0.004448,1,cli
+django__django-15037,A0,原版,0.175965,0,cli
+django__django-15037,A2,RTK,0.194755,0,cli
+django__django-15037,C,Claude 配置,0.105881,0,cli
+django__django-15037,G,GPT 配置,0.120483,0,cli
+django__django-15037,M,Gemini 配置,0.138634,0,cli
+django__django-15037,CT,冠军配置只关工具,0.138054,0,cli
+django__django-15037,CM,冠军配置只留 CLAUDE.md,0.131348,0,cli
+django__django-15037,H0,原版＋Haiku,0.013667,1,cli
+django__django-15037,HC,冠军配置＋Haiku,0.004056,1,cli
+sphinx-doc__sphinx-9711,A0,原版,0.108249,1,cli
+sphinx-doc__sphinx-9711,A2,RTK,0.092211,1,cli
+sphinx-doc__sphinx-9711,C,Claude 配置,0.058446,1,cli
+sphinx-doc__sphinx-9711,G,GPT 配置,0.106551,1,cli
+sphinx-doc__sphinx-9711,M,Gemini 配置,0.068651,1,cli
+sphinx-doc__sphinx-9711,CT,冠军配置只关工具,0.095782,1,cli
+sphinx-doc__sphinx-9711,CM,冠军配置只留 CLAUDE.md,0.096877,1,cli
+sphinx-doc__sphinx-9711,H0,原版＋Haiku,0.005335,1,cli
+sphinx-doc__sphinx-9711,HC,冠军配置＋Haiku,0.002138,1,cli
+matplotlib__matplotlib-14623,A0,原版,0.165242,1,cli
+matplotlib__matplotlib-14623,A2,RTK,0.177458,1,cli
+matplotlib__matplotlib-14623,C,Claude 配置,0.072008,1,cli
+matplotlib__matplotlib-14623,G,GPT 配置,0.121969,1,cli
+matplotlib__matplotlib-14623,M,Gemini 配置,0.113561,1,cli
+matplotlib__matplotlib-14623,CT,冠军配置只关工具,0.210709,1,cli
+matplotlib__matplotlib-14623,CM,冠军配置只留 CLAUDE.md,0.106758,1,cli
+matplotlib__matplotlib-14623,H0,原版＋Haiku,0.011109,1,cli
+matplotlib__matplotlib-14623,HC,冠军配置＋Haiku,0.006529,1,cli
+django__django-13964,A0,原版,0.125593,1,cli
+django__django-13964,A2,RTK,0.103576,1,cli
+django__django-13964,C,Claude 配置,0.049277,1,cli
+django__django-13964,G,GPT 配置,0.089393,1,cli
+django__django-13964,M,Gemini 配置,0.069014,1,cli
+django__django-13964,CT,冠军配置只关工具,0.079952,1,cli
+django__django-13964,CM,冠军配置只留 CLAUDE.md,0.096788,1,cli
+django__django-13964,H0,原版＋Haiku,0.006346,1,cli
+django__django-13964,HC,冠军配置＋Haiku,0.002666,1,cli
+django__django-12754,A0,原版,0.142891,1,cli
+django__django-12754,A2,RTK,0.147949,1,cli
+django__django-12754,C,Claude 配置,0.084651,1,cli
+django__django-12754,G,GPT 配置,0.111966,1,cli
+django__django-12754,M,Gemini 配置,0.092015,1,cli
+django__django-12754,CT,冠军配置只关工具,0.094808,1,cli
+django__django-12754,CM,冠军配置只留 CLAUDE.md,0.10552,1,cli
+django__django-12754,H0,原版＋Haiku,0.013888,1,cli
+django__django-12754,HC,冠军配置＋Haiku,0.005535,1,cli
+django__django-16116,A0,原版,0.138295,1,cli
+django__django-16116,A2,RTK,0.146815,1,cli
+django__django-16116,C,Claude 配置,0.055144,1,cli
+django__django-16116,G,GPT 配置,0.116126,1,cli
+django__django-16116,M,Gemini 配置,0.090168,1,cli
+django__django-16116,CT,冠军配置只关工具,0.099164,1,cli
+django__django-16116,CM,冠军配置只留 CLAUDE.md,0.095756,1,cli
+django__django-16116,H0,原版＋Haiku,0.013073,1,cli
+django__django-16116,HC,冠军配置＋Haiku,0.00321,1,cli
+django__django-15561,A0,原版,0.118456,1,cli
+django__django-15561,A2,RTK,0.106624,1,cli
+django__django-15561,C,Claude 配置,0.029643,1,cli
+django__django-15561,G,GPT 配置,0.06144,1,cli
+django__django-15561,M,Gemini 配置,0.046327,1,cli
+django__django-15561,CT,冠军配置只关工具,0.087924,1,cli
+django__django-15561,CM,冠军配置只留 CLAUDE.md,0.070537,1,cli
+django__django-15561,H0,原版＋Haiku,0.005102,1,cli
+django__django-15561,HC,冠军配置＋Haiku,0.001981,1,cli
+django__django-11951,A0,原版,0.167971,1,cli
+django__django-11951,A2,RTK,0.079601,1,cli
+django__django-11951,C,Claude 配置,0.028769,1,cli
+django__django-11951,G,GPT 配置,0.070283,1,cli
+django__django-11951,M,Gemini 配置,0.058552,1,cli
+django__django-11951,CT,冠军配置只关工具,0.069613,1,cli
+django__django-11951,CM,冠军配置只留 CLAUDE.md,0.070102,1,cli
+django__django-11951,H0,原版＋Haiku,0.00449,1,cli
+django__django-11951,HC,冠军配置＋Haiku,0.001303,1,cli
+scikit-learn__scikit-learn-12682,A0,原版,0.175441,1,cli
+scikit-learn__scikit-learn-12682,A2,RTK,0.197952,1,cli
+scikit-learn__scikit-learn-12682,C,Claude 配置,0.11903,1,cli
+scikit-learn__scikit-learn-12682,G,GPT 配置,0.099402,1,cli
+scikit-learn__scikit-learn-12682,M,Gemini 配置,0.128538,1,cli
+scikit-learn__scikit-learn-12682,CT,冠军配置只关工具,0.163472,1,cli
+scikit-learn__scikit-learn-12682,CM,冠军配置只留 CLAUDE.md,0.144097,1,cli
+scikit-learn__scikit-learn-12682,H0,原版＋Haiku,0.00698,1,cli
+scikit-learn__scikit-learn-12682,HC,冠军配置＋Haiku,0.003964,1,cli
+scikit-learn__scikit-learn-13439,A0,原版,0.063712,1,cli
+scikit-learn__scikit-learn-13439,A2,RTK,0.07692,1,cli
+scikit-learn__scikit-learn-13439,C,Claude 配置,0.023825,1,cli
+scikit-learn__scikit-learn-13439,G,GPT 配置,0.057973,1,cli
+scikit-learn__scikit-learn-13439,M,Gemini 配置,0.053812,1,cli
+scikit-learn__scikit-learn-13439,CT,冠军配置只关工具,0.038676,1,cli
+scikit-learn__scikit-learn-13439,CM,冠军配置只留 CLAUDE.md,0.056762,1,cli
+scikit-learn__scikit-learn-13439,H0,原版＋Haiku,0.004087,1,cli
+scikit-learn__scikit-learn-13439,HC,冠军配置＋Haiku,0.001536,1,cli
+django__django-15957,A0,原版,0.536843,1,cli
+django__django-15957,A2,RTK,0.486236,1,cli
+django__django-15957,C,Claude 配置,0.13093,1,cli
+django__django-15957,G,GPT 配置,0.248898,1,cli
+django__django-15957,M,Gemini 配置,0.19484,1,cli
+django__django-15957,CT,冠军配置只关工具,0.361857,1,cli
+django__django-15957,CM,冠军配置只留 CLAUDE.md,0.250177,1,cli
+django__django-15957,H0,原版＋Haiku,0.021498,1,cli
+django__django-15957,HC,冠军配置＋Haiku,0.026957,1,cli
+django__django-13121,A0,原版,0.189774,1,cli
+django__django-13121,A2,RTK,0.186198,1,cli
+django__django-13121,C,Claude 配置,0.107193,1,cli
+django__django-13121,G,GPT 配置,0.163346,1,cli
+django__django-13121,M,Gemini 配置,0.158018,1,cli
+django__django-13121,CT,冠军配置只关工具,0.137511,1,cli
+django__django-13121,CM,冠军配置只留 CLAUDE.md,0.139916,1,cli
+django__django-13121,H0,原版＋Haiku,0.018739,1,cli
+django__django-13121,HC,冠军配置＋Haiku,0.009119,1,cli
+django__django-10914,A0,原版,0.135541,1,cli
+django__django-10914,A2,RTK,0.177841,1,cli
+django__django-10914,C,Claude 配置,0.06442,1,cli
+django__django-10914,G,GPT 配置,0.106197,1,cli
+django__django-10914,M,Gemini 配置,0.095947,1,cli
+django__django-10914,CT,冠军配置只关工具,0.094268,1,cli
+django__django-10914,CM,冠军配置只留 CLAUDE.md,0.08034,1,cli
+django__django-10914,H0,原版＋Haiku,0.009273,1,cli
+django__django-10914,HC,冠军配置＋Haiku,0.003331,1,cli
+sphinx-doc__sphinx-9602,A0,原版,0.207748,1,cli
+sphinx-doc__sphinx-9602,A2,RTK,0.17928,1,cli
+sphinx-doc__sphinx-9602,C,Claude 配置,0.068173,0,cli
+sphinx-doc__sphinx-9602,G,GPT 配置,0.167491,1,cli
+sphinx-doc__sphinx-9602,M,Gemini 配置,0.095289,0,cli
+sphinx-doc__sphinx-9602,CT,冠军配置只关工具,0.172994,0,cli
+sphinx-doc__sphinx-9602,CM,冠军配置只留 CLAUDE.md,0.131998,1,cli
+sphinx-doc__sphinx-9602,H0,原版＋Haiku,0.006319,0,cli
+sphinx-doc__sphinx-9602,HC,冠军配置＋Haiku,0.003933,0,cli
+matplotlib__matplotlib-24026,A0,原版,0.103847,1,cli
+matplotlib__matplotlib-24026,A2,RTK,0.097626,1,cli
+matplotlib__matplotlib-24026,C,Claude 配置,0.045435,1,cli
+matplotlib__matplotlib-24026,G,GPT 配置,0.0808,1,cli
+matplotlib__matplotlib-24026,M,Gemini 配置,0.080214,1,cli
+matplotlib__matplotlib-24026,CT,冠军配置只关工具,0.06751,1,cli
+matplotlib__matplotlib-24026,CM,冠军配置只留 CLAUDE.md,0.063451,1,cli
+matplotlib__matplotlib-24026,H0,原版＋Haiku,0.006164,1,cli
+matplotlib__matplotlib-24026,HC,冠军配置＋Haiku,0.003894,1,cli
+astropy__astropy-7166,A0,原版,0.110039,1,cli
+astropy__astropy-7166,A2,RTK,0.106961,1,cli
+astropy__astropy-7166,C,Claude 配置,0.034427,1,cli
+astropy__astropy-7166,G,GPT 配置,0.0615,1,cli
+astropy__astropy-7166,M,Gemini 配置,0.071156,1,cli
+astropy__astropy-7166,CT,冠军配置只关工具,0.088547,1,cli
+astropy__astropy-7166,CM,冠军配置只留 CLAUDE.md,0.072013,1,cli
+astropy__astropy-7166,H0,原版＋Haiku,0.005282,1,cli
+astropy__astropy-7166,HC,冠军配置＋Haiku,0.002108,1,cli
+django__django-15278,A0,原版,0.108036,1,cli
+django__django-15278,A2,RTK,0.119252,1,cli
+django__django-15278,C,Claude 配置,0.040642,1,cli
+django__django-15278,G,GPT 配置,0.06962,1,cli
+django__django-15278,M,Gemini 配置,0.066077,1,cli
+django__django-15278,CT,冠军配置只关工具,0.099509,1,cli
+django__django-15278,CM,冠军配置只留 CLAUDE.md,0.073636,1,cli
+django__django-15278,H0,原版＋Haiku,0.004809,1,cli
+django__django-15278,HC,冠军配置＋Haiku,0.001915,1,cli
+pydata__xarray-4695,A0,原版,0.120377,1,cli
+pydata__xarray-4695,A2,RTK,0.105508,1,cli
+pydata__xarray-4695,C,Claude 配置,0.123531,1,cli
+pydata__xarray-4695,G,GPT 配置,0.112591,1,cli
+pydata__xarray-4695,M,Gemini 配置,0.062384,1,cli
+pydata__xarray-4695,CT,冠军配置只关工具,0.064452,1,cli
+pydata__xarray-4695,CM,冠军配置只留 CLAUDE.md,0.121859,1,cli
+pydata__xarray-4695,H0,原版＋Haiku,0.006918,1,cli
+pydata__xarray-4695,HC,冠军配置＋Haiku,0.004101,1,cli
+sympy__sympy-17139,A0,原版,0.087656,1,cli
+sympy__sympy-17139,A2,RTK,0.084839,1,cli
+sympy__sympy-17139,C,Claude 配置,0.033339,1,cli
+sympy__sympy-17139,G,GPT 配置,0.082637,1,cli
+sympy__sympy-17139,M,Gemini 配置,0.064059,1,cli
+sympy__sympy-17139,CT,冠军配置只关工具,0.051634,1,cli
+sympy__sympy-17139,CM,冠军配置只留 CLAUDE.md,0.077268,1,cli
+sympy__sympy-17139,H0,原版＋Haiku,0.00425,1,cli
+sympy__sympy-17139,HC,冠军配置＋Haiku,0.001992,1,cli

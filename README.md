@@ -12,6 +12,28 @@ RTK 真的能让 Claude Code 的账单变便宜吗？AI 自己能不能写出更
 
 > English: a preregistered study of whether RTK (and AI-designed alternatives) lower the actual bill of Claude Code on SWE-bench Verified, with solve rate as a hard guardrail. An English translation of the preregistration will be added after review. The RTK arm in `arms/A2/` is the unmodified output of the official installer; if you spot a setup error, please open an issue.
 
+## 结果
+逐题的费用和是否修好：[results/final30.csv](results/final30.csv)（决赛 180 次）、[results/extra70.csv](results/extra70.csv)（补赛 630 次）。费用按 API 标价折算；方括号是按题配对自助法的 95% 区间，低于 0 才算真的省。
+
+| 配置 | 决赛 30 题：费用 / 修好 | 比原版 | 补赛 70 道新题：费用 / 修好 | 比原版 |
+|---|---|---|---|---|
+| 原版 | $4.11 / 28 | | $10.00 / 62 | |
+| RTK 1.4.0 | $4.14 / 28 | +0.8% [−5.9, +8.5] | $9.83 / 64 | −1.7% [−6.9, +3.8] |
+| 只调输出上限 | $4.13 / 27 | +0.5% [−6.7, +7.6] | 没跑 | |
+| Claude Opus 5.6 写的 | $1.86 / 28 | **−54.8%** [−59.9, −49.1] | $4.24 / 63 | **−57.6%** [−61.4, −53.6] |
+| Gemini 4 neon 写的 | $2.85 / 28 | **−30.7%** [−37.3, −22.5] | $6.12 / 62 | **−38.8%** [−43.2, −34.4] |
+| GPT-6.3 Astra 写的 | $2.98 / 28 | **−27.4%** [−35.7, −19.4] | $6.89 / 66 | **−31.1%** [−35.3, −26.7] |
+| 冠军配置只关工具 | | | $7.06 / 62 | −29.4% |
+| 冠军配置只留 CLAUDE.md | | | $6.72 / 64 | −32.8% |
+| 原版，换 Haiku 5.5 | | | $0.61 / 56 | −93.9%，少修 6 题，质量存疑 |
+| 冠军配置，换 Haiku 5.5 | | | $0.32 / 54 | −96.8%，少修 8 题，淘汰 |
+
+要注意的地方：
+- **省下来的钱有代价**：三家的 CLAUDE.md 都要求不写新测试。决赛 30 题里，原版有 28 题会顺手写或改测试，Claude 的配置 1 题，Gemini 3 题，GPT 0 题。官方判分不看这个。
+- **决赛有个漏洞**：“只调输出上限”那组的首轮请求和原版完全一样，两组会互相用到对方存好的缓存，账单各少付了约 $0.30。补回去以后名次不变。补赛去掉了那一组。
+- **费用来源**：补赛有 4 次没拿到 Claude Code 自己报的费用，按用量和标价重算（表里 `cost_source` 为 `floor_rebuilt`）。
+- 每题每组只跑一次，只测了 Claude Code 和 Sonnet 5.6、Haiku 5.5，不代表别的 Agent 和模型。
+
 ## 仓库内容
 | 路径 | 作用 |
 |---|---|
