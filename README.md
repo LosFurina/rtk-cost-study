@@ -1,16 +1,18 @@
 # rtk-cost-study
 
+中文 | [English](README.en.md)
+
 RTK 真的能让 Claude Code 的账单变便宜吗？AI 自己能不能写出更省钱的配置？
 
 这是一个**预注册**的实验：先把要测什么、怎么判、什么结果算什么，带时间戳公开在这里，再开跑。结果不论哪种都会发布。
 
-- 预注册（中文）：[prereg/DESIGN.md](prereg/DESIGN.md)（v3，小规模版；[v2](prereg/DESIGN_v2.md) 已作废）。英文版审校后补上。
+- 预注册（中文）：[prereg/DESIGN.md](prereg/DESIGN.md)（v3，小规模版；[v2](prereg/DESIGN_v2.md) 已作废）。[英文译本](prereg/DESIGN.en.md)。
 - 题集：SWE-bench Verified（固定修订），官方评测脚本判分。
 - 智能体：Claude Code 2.1.358 + Claude Sonnet 5.6。
 - 对比组：原版、RTK v1.4.0 官方默认安装、Claude Code 自带的一行设置（`BASH_MAX_OUTPUT_LENGTH=10000`），以及 Claude Opus 5.6、GPT-6.3 Astra、Gemini 4 neon 各自设计的省钱配置。
 - 修对率是硬门槛：省钱的同时修对率不能明显下降。
 
-> English: a preregistered study of whether RTK (and AI-designed alternatives) lower the actual bill of Claude Code on SWE-bench Verified, with solve rate as a hard guardrail. An English translation of the preregistration will be added after review. The RTK arm in `arms/A2/` is the unmodified output of the official installer; if you spot a setup error, please open an issue.
+> English version: [README.en.md](README.en.md)
 
 ## 结果
 逐题的费用和是否修好：[results/final30.csv](results/final30.csv)（决赛 180 次）、[results/extra70.csv](results/extra70.csv)（补赛 630 次）。费用按 API 标价折算；方括号是按题配对自助法的 95% 区间，低于 0 才算真的省。
@@ -30,7 +32,7 @@ RTK 真的能让 Claude Code 的账单变便宜吗？AI 自己能不能写出更
 
 要注意的地方：
 - **省下来的钱有代价**：三家的 CLAUDE.md 都要求不写新测试。决赛 30 题里，原版有 28 题会顺手写或改测试，Claude 的配置 1 题，Gemini 3 题，GPT 0 题。官方判分不看这个。
-- **决赛有个漏洞**：“只调输出上限”那组的首轮请求和原版完全一样，两组会互相用到对方存好的缓存，账单各少付了约 $0.30。补回去以后名次不变。补赛去掉了那一组。
+- **决赛有个漏洞**：“只调输出上限”那组的首轮请求和原版完全一样，两组会互相用到对方存好的缓存，账单各少付了约 $0.30。补回去以后三家的名次不变，省得更多（Claude −57.5%，Gemini −35.3%，GPT −32.3%）；RTK 从比原版贵 0.8% 变成便宜 5.3% [−10.6, +0.3]，仍然跨零。补赛去掉了那一组。
 - **费用来源**：补赛有 4 次没拿到 Claude Code 自己报的费用，按用量和标价重算（表里 `cost_source` 为 `floor_rebuilt`）。
 - 每题每组只跑一次，只测了 Claude Code 和 Sonnet 5.6、Haiku 5.5，不代表别的 Agent 和模型。
 

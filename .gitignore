@@ -1,6 +1,7 @@
 *
 !.gitignore
 !README.md
+!README.en.md
 !LICENSE
 !run.sh
 !meta.py
@@ -12,6 +13,8 @@
 !prereg/
 prereg/*
 !prereg/DESIGN.md
+!prereg/DESIGN.en.md
+!prereg/EXTRA.en.md
 !prereg/DESIGN_v2.md
 !arms/
 !arms/**
