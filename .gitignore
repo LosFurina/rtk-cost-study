@@ -44,3 +44,8 @@ pinned/*
 !prereg/audits/*.md
 !prereg/submissions.sha256
 !analyze_final.py
+!prereg/EXTRA.md
+!extra.py
+!analyze_extra.py
+# 选手设计过程中的每一版草稿不入库
+arms/*-e1*/

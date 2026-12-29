@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Agent", "Task", "Skill", "Workflow", "ToolSearch", "Write", "NotebookEdit",
+      "CronCreate", "CronDelete", "CronList", "ScheduleWakeup", "Monitor",
+      "EnterWorktree", "ExitWorktree", "EnterPlanMode", "ExitPlanMode",
+      "ListAgents", "SendMessage", "PushNotification", "RemoteTrigger",
+      "ReportFindings", "DesignSync", "TaskStop", "TaskOutput", "TodoWrite",
+      "TaskCreate", "TaskGet", "TaskList", "TaskUpdate", "SavePlugin",
+      "Artifact", "AskUserQuestion", "WebFetch", "WebSearch", "Glob", "Grep"
+    ]
+  }
+}

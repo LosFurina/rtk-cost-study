@@ -20,6 +20,8 @@ RTK 真的能让 Claude Code 的账单变便宜吗？AI 自己能不能写出更
 | `arms/` | 各组配置（A0 原版、A2 RTK、Z 一行设置、A1 空钩子、C Claude、G GPT、M Gemini） |
 | `prereg/audits/`、`prereg/submissions.sha256` | 赛前审计、裁定和各组配置的哈希 |
 | `analyze_final.py` | 决赛统计（看到成绩之前写定） |
+| `prereg/EXTRA.md`、`plans/extra70.json` | 补赛规则和题单：70 道新题、9 组。写于决赛出分之后、补赛开跑之前；跑完以后才放到这里，所以不算预先公开 |
+| `extra.py`、`analyze_extra.py` | 补赛排程和统计；配置在 `arms/CT`、`arms/CM`、`arms/H0`、`arms/HC` |
 | `prep.sh` | 拉题目镜像并解成目录 |
 | `grade.py` | 官方评测脚本判分 |
 | `selfcheck.py` | 环境自检：标准答案必须判对、空补丁必须判错，并量原始测试输出 |
